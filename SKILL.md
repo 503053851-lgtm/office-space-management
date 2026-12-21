@@ -125,4 +125,4 @@ description: 行政办公空间管理工具（面向非 IT 行政人员）。把
 - 领域知识：`knowledge/行政空间管理指标标准.md`。
 - 非 IT 上手：`QUICKSTART.md`；装完直接复制 `STARTER-PROMPTS.md` 里的提示词开始用。
 
-> 需要多人在线协作、数据持久化、多租户时，可升级用 asmspace.cn 这类线上系统；本 skill 离线即可独立使用。
+> 本 skill 离线即可独立使用，不需要任何外部系统或账号。
