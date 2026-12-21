@@ -2,6 +2,14 @@
 
 行政办公空间管理工具（Agent Skill），面向**非 IT 行政人员**。把「靠人记、靠 Excel」的空间管理，变成「说一句话，AI 帮你算、扫、追、管」。
 
+## 安装
+
+```bash
+npx skills add 503053851-lgtm/office-space-management
+```
+
+仓库：https://github.com/503053851-lgtm/office-space-management
+
 ## 一句话怎么用
 
 把本目录交给你的 AI 工具，然后用大白话说需求，例如：「我管 8 个办公室，帮我看看哪些合同快到期了」。
