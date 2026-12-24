@@ -1,4 +1,4 @@
-# Budget Management · AI Playbook
+# Budget Management / AI Playbook
 
 ## What users say
 "budget", "annual budget", "execution", "overrun", "expense", "overspent", "control cost"…

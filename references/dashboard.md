@@ -1,4 +1,4 @@
-# Dashboard · AI Playbook
+# Dashboard / AI Playbook
 
 ## What users say
 "overview", "dashboard", "KPI", "overall status", "health", "trend", "one glance"…

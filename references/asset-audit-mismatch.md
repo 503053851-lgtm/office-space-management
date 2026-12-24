@@ -9,8 +9,8 @@ Desks: book 50, actual 48 (shortage 2). Projectors: book 5, actual 6 (surplus 1)
 3. Fix the ledger: log issue, transfer, disposal.
 
 ## Result
-- Shortage 2: one unlogged issue, one disposal not written off — both fixed.
-- Surplus 1: new purchase not recorded — logged.
+- Shortage 2: one unlogged issue, one disposal not written off - both fixed.
+- Surplus 1: new purchase not recorded - logged.
 
 ## Key
 - Recording the diff is not enough; trace root cause.

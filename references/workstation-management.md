@@ -1,4 +1,4 @@
-# Workstation Management · AI Playbook
+# Workstation Management / AI Playbook
 
 ## What users say
 "workstation", "seat", "who sits where", "not enough seats", "utilization", "vacancy", "shared desk", "cost per seat"…

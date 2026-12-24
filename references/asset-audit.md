@@ -1,4 +1,4 @@
-# Asset Audit · AI Playbook
+# Asset Audit / AI Playbook
 
 ## What users say
 "asset", "fixed asset", "stocktake", "book vs actual", "issue", "transfer", "disposal", "equipment"…

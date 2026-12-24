@@ -1,4 +1,4 @@
-# Inspection & Work-Order Closure · AI Playbook
+# Inspection & Work-Order Closure / AI Playbook
 
 ## What users say
 "inspection", "safety check", "hazard", "rectification", "work order", "maintenance request", "fire safety"…
@@ -20,7 +20,7 @@ Inspection result?
 
 ## Core principles
 - The value is not "inspected", it is "everything found was closed".
-- "result" (normal/issue/critical) and "work-order status" (pending/in_progress/done) are two layers — do not mix them.
+- "result" (normal/issue/critical) and "work-order status" (pending/in_progress/done) are two layers - do not mix them.
 - Open items must be chased, not just recorded.
 
 ## Output format

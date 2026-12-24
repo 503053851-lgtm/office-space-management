@@ -34,7 +34,7 @@ def main():
     critical_open = [r for r in critical if val(r['work_order_status']) != 'done']
     done = [r for r in rows if val(r['work_order_status']) == 'done']
     open_count = len(open_items) + len(critical_open)
-    print(f"This inspection: {len(rows)} items - normal {len(normal)}, issue {len(issue)}, critical {len(critical)}")
+    print(f"This inspection: {len(rows)} items - normal {len(normal)}, issues {len(issue)}, critical {len(critical)}")
     print(f"Closure: {len(done)} closed, {open_count} open\n")
     if critical:
         print("[Critical] (highest priority)")

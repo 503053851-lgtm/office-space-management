@@ -45,7 +45,7 @@ def main():
             print(f"  - {name}: {amt:,.0f}")
     exit_check = states.get('exit_inspection', [])
     if exit_check:
-        print(f"\n! {len(exit_check)} deposit(s) in exit inspection; follow up on refund/offset.")
+        print(f"\n! {len(exit_check)} deposit(s) under exit inspection; follow up on refund/offset.")
 
 if __name__ == '__main__':
     main()

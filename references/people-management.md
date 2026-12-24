@@ -1,4 +1,4 @@
-# People Management (site owners) · AI Playbook
+# People Management (site owners) / AI Playbook
 
 ## What users say
 "owner", "floor lead", "who is responsible", "site contact", "role assignment", "people"…
@@ -12,7 +12,7 @@
 ## Decision tree
 
 ```
-Something happens (expiry / work order / hazard) — who owns it?
+Something happens (expiry / work order / hazard) - who owns it?
 ├─ clear owner → go directly to them
 ├─ unclear → build the people-site table, assign an owner
 └─ owner left/transferred → hand over immediately

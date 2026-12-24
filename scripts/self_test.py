@@ -4,7 +4,7 @@
 Usage: python3 self_test.py
 """
 import csv, os, subprocess, sys, tempfile
-from _i18n import FIELD_ALIASES
+from _i18n import FIELD_ALIASES, VALUE_ALIASES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -65,6 +65,11 @@ SAMPLES = [
 CN_HEADER = {}
 for _cn, _en in FIELD_ALIASES.items():
     CN_HEADER.setdefault(_en, _cn)
+CN_VALUE = {en: cn for cn, en in VALUE_ALIASES.items()}
+
+
+def cn_row(row):
+    return [CN_VALUE.get(v, v) if isinstance(v, str) else v for v in row]
 
 
 def main():
@@ -76,13 +81,13 @@ def main():
             pp = write('t_people.csv', header, rows)
             ss = write('t_sites.csv', ['site_name'], [['Beijing HQ'], ['Shanghai R&D']])
             tests.append((label, run(['people_site.py', pp, ss])))
-            pp_cn = write('t_people_cn.csv', [CN_HEADER.get(h, h) for h in header], rows)
+            pp_cn = write('t_people_cn.csv', [CN_HEADER.get(h, h) for h in header], [cn_row(r) for r in rows])
             ss_cn = write('t_sites_cn.csv', [CN_HEADER.get('site_name', 'site_name')], [['Beijing HQ'], ['Shanghai R&D']])
             cn_tests.append((label, run(['people_site.py', pp_cn, ss_cn])))
             continue
         p = write(f't_{label}.csv', header, rows)
         tests.append((label, run(args + [p])))
-        p_cn = write(f't_{label}_cn.csv', [CN_HEADER.get(h, h) for h in header], rows)
+        p_cn = write(f't_{label}_cn.csv', [CN_HEADER.get(h, h) for h in header], [cn_row(r) for r in rows])
         cn_tests.append((label, run(args + [p_cn])))
 
     print('=== English headers ===')

@@ -1,4 +1,4 @@
-# Project (New Site) & Exit · AI Playbook
+# Project (New Site) & Exit / AI Playbook
 
 ## What users say
 "site selection", "viewing", "relocation", "fit-out", "move-in", "new office", "exit", "change site"…

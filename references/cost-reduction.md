@@ -1,4 +1,4 @@
-# Cost Accounting & Reduction · AI Playbook
+# Cost Accounting & Reduction / AI Playbook
 
 ## What users say
 "cost", "worth it", "expensive", "cost reduction", "per sqm", "per seat", "service charge"…
@@ -32,7 +32,7 @@ Per-seat cost too high?
 4. Cut property/energy costs.
 
 ## Output format
-- Lead with the conclusion (e.g., "total is low but per-seat is higher — not worth it").
+- Lead with the conclusion (e.g., "total is low but per-seat is higher - not worth it").
 - Then the table.
 - Give reduction levers if useful.
 

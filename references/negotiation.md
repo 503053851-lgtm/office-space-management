@@ -1,4 +1,4 @@
-# Negotiation · AI Playbook
+# Negotiation / AI Playbook
 
 ## What users say
 "negotiate", "rent increase", "pricing", "penalty", "landlord raising rent", "deposit not returned"…

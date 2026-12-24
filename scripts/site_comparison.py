@@ -46,7 +46,7 @@ def main():
     lowest_total = min(data, key=lambda x: x['total'])
     lowest_seat = data[0]
     if lowest_total['name'] != lowest_seat['name']:
-        print(f"  ! Lowest total is '{lowest_total['name']}' but lowest per-seat is '{lowest_seat['name']}' - total does not equal value; check per-seat.")
+        print(f"  ! '{lowest_total['name']}' has the lowest total but '{lowest_seat['name']}' has the lowest per-seat cost - lowest total is not always the best value; compare per-seat.")
     bad = [d['name'] for d in data if not d['ok']]
     if bad:
         print(f"  ! Non-compliant candidates: {', '.join(bad)} - exclude first.")

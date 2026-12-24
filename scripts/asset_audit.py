@@ -43,7 +43,7 @@ def main():
     print('-' * 52)
     print(f"Summary: match {same}, surplus {gain}, shortage {loss}")
     if loss:
-        print('! Shortage detected: check unregistered issue / loss / disposal without write-off.')
+        print('! Shortage detected: check for unrecorded issuance, loss, or disposal without write-off.')
 
 if __name__ == '__main__':
     main()

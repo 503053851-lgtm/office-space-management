@@ -1,4 +1,4 @@
-# Case: renewal negotiation — use 3 numbers to push back a 15% increase
+# Case: renewal negotiation - use 3 numbers to push back a 15% increase
 
 ## Context
 The landlord asks for a 15% increase; the admin only says "it feels expensive" and gets nowhere.

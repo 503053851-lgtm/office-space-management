@@ -11,7 +11,7 @@
 - Floor term / rent-free: ____
 
 ## Opening line
-"I pulled three sets of data for the area — our renewal price is already at the high end of the market. Let's price to market."
+"I pulled three sets of data for the area - our renewal price is already at the high end of the market. Let's price to market."
 
 ## Concession boundary
 - What each 1% buys (rent-free / term / payment terms)

@@ -10,7 +10,7 @@
 
 ## Example 2: is it worth it
 
-**User**: This office is 200 sqm, 50 seats, 40k rent — is it expensive?
+**User**: This office is 200 sqm, 50 seats, 40k rent - is it expensive?
 
 **AI**: That's 200 per sqm and 800 per seat. Don't judge by total; look at per-seat. Send me the rent for a comparable office in your area (or I'll estimate from a reference range), and I'll show whether you're above or below market.
 

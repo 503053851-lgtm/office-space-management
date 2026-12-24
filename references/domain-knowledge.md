@@ -1,4 +1,4 @@
-# Office Space Management · Domain Knowledge
+# Office Space Management / Domain Knowledge
 
 > Professional knowledge base for this skill. Judgment needs data, not guesswork. Mark all reference ranges as "reference" and prefer real user data.
 

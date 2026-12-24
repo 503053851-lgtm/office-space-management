@@ -50,7 +50,7 @@ def main():
     print(f"Total area: {total_area:.0f} sqm, total seats: {total_cap:.0f}")
     print(f"Total monthly rent: {total_rent:,.0f}, per sqm: {per_sqm:.2f}, per seat: {per_seat:.2f}")
     print(f"Leases expiring within 30 days: {expiring}")
-    print(f"Deposits in exit inspection: {exit_check}")
+    print(f"Deposits under exit inspection: {exit_check}")
     print("\n=== Top priorities ===")
     alerts = []
     if expiring > 0:

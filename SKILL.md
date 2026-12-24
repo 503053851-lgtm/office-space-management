@@ -37,12 +37,12 @@ author: "miya 范敏"
 只要用户的话命中下面任意一类就自动使用本技能。Trigger this skill when the request matches any category below, in Chinese or English:
 
 - 空间/场地 Space & site：办公室/office、场地/空间 site/space、工位/座位 workstation/seat、会议室/meeting room、面积/area、办公楼/写字楼/office building
-- 合同/租务 Lease & rent：合同/contract、租赁/租约/lease、续租/renewal、退租/exit·termination、押金/deposit、租金/房租/rent、物业费/service charge、违约金/penalty、到期/expiry、签约/signing、出租方·业主/landlord、房东/owner、免租期/rent-free period
+- 合同/租务 Lease & rent：合同/contract、租赁/租约/lease、续租/renewal、退租/exit/termination、押金/deposit、租金/房租/rent、物业费/service charge、违约金/penalty、到期/expiry、签约/signing、出租方/业主/landlord、房东/owner、免租期/rent-free period
 - 巡检/安全 Inspection & safety：巡检/inspection、安全检查/safety check、隐患/hazard、整改/rectification、工单/work order、报修/maintenance request、消防/fire safety、责任人/owner
 - 成本/效益 Cost & efficiency：成本/cost、费用/expense、降本/省钱/cost reduction、单平米/cost per sqm、单工位/cost per seat、划不划算/value for money、报表/report、导出/export
-- 选址/搬迁 Site selection & move：选址/site selection、看房/viewing、搬迁·搬家/relocation、装修/fit-out、入驻/move-in、验收/acceptance、交付/handover、审批/approval、产证/title deed
-- 资产/预算/人员/需求 Asset·budget·people·requirement：资产/asset、盘点/audit·stocktake、盘盈亏/surplus·shortage、预算/budget、超支/overrun、执行率/execution rate、负责人/owner、扩租/expansion、需求/requirement
-- 谈判 Negotiation：谈判/negotiate、涨价·谈价/rent increase、砍价/haggle
+- 选址/搬迁 Site selection & move：选址/site selection、看房/viewing、搬迁/搬家/relocation、装修/fit-out、入驻/move-in、验收/acceptance、交付/handover、审批/approval、产证/title deed
+- 资产/预算/人员/需求 Asset/budget/people/requirement：资产/asset、盘点/audit/stocktake、盘盈亏/surplus/shortage、预算/budget、超支/overrun、执行率/execution rate、负责人/owner、扩租/expansion、需求/requirement
+- 谈判 Negotiation：谈判/negotiate、涨价/谈价/rent increase、砍价/haggle
 - 工位指标 Workstation metrics：利用率/utilization、使用率/usage、空置率/vacancy
 - 全局 Global：总览/overview、看板/dashboard、KPI、健康度/health score
 
@@ -73,24 +73,24 @@ author: "miya 范敏"
 2. 识别：合同台账板块。
 3. 落地：把数据写成 `/tmp/台账.csv`（字段照 `templates/contract_ledger.csv`）。
 4. 算：`python3 scripts/lease_scanner.py /tmp/台账.csv`。
-5. 转译：把脚本输出「已过期 2 条、7 天内 1 条」转成大白话——「你有 3 个办公室合同要处理，最急的是 XX，还有 3 天到期，建议今天启动续租谈判」。
+5. 转译：把脚本输出「已过期 2 条、7 天内 1 条」转成大白话--「你有 3 个办公室合同要处理，最急的是 XX，还有 3 天到期，建议今天启动续租谈判」。
 
 
 ## 管理功能板块（11 个 / 11 modules）
 
 | 板块 Module | 触发词 | 功能 What it does |
 |---|---|---|
-| 合同台账 Lease & expiry | 合同/到期/押金/续租/退租 | 管合同、到期提醒、押金链 · ledger, expiry alerts, deposit chain |
-| 成本降本 Cost & reduction | 成本/划算/降本/单平米/单工位 | 单平米/单工位成本、降本 · per-sqm / per-seat cost, reduction |
-| 巡检工单 Inspection & work orders | 巡检/隐患/整改/工单/报修 | 巡检、隐患、整改销号 · inspections, hazards, closure |
-| 项目退租 Project & exit | 选址/装修/入驻/退租/新项目 | 新场地七阶段、退租四阶段 · onboarding + exit |
-| 谈判 Negotiation | 谈判/涨价/谈价/违约金 | 续租谈价、退租违约金 · renewal pricing, exit penalties |
-| 工位管理 Workstations | 工位/座位/利用率/空置 | 工位分配、利用率、空置 · allocation, utilization, vacancy |
-| 资产盘点 Asset audit | 资产/盘点/账实/领用/报废 | 资产台账、盘点对账 · ledger, book-vs-actual |
-| 需求提报 Requirements | 扩租/搬迁/装修/新增空间 | 需求申报、审批流转 · requests + approvals |
-| 预算管理 Budget | 预算/执行率/超支/费用 | 预算、执行率、超支预警 · budget, execution, overrun alerts |
-| 人员管理 People | 负责人/楼长/谁负责 | 空间负责人、责任对应 · site owners, accountability |
-| 驾驶舱 Dashboard | 总览/看板/KPI/健康度 | 全局指标、健康度、待办 · global KPIs, health, to-dos |
+| 合同台账 Lease & expiry | 合同/到期/押金/续租/退租 | 管合同、到期提醒、押金链 / ledger, expiry alerts, deposit chain |
+| 成本降本 Cost & reduction | 成本/划算/降本/单平米/单工位 | 单平米/单工位成本、降本 / per-sqm / per-seat cost, reduction |
+| 巡检工单 Inspection & work orders | 巡检/隐患/整改/工单/报修 | 巡检、隐患、整改销号 / inspections, hazards, closure |
+| 项目退租 Project & exit | 选址/装修/入驻/退租/新项目 | 新场地七阶段、退租四阶段 / onboarding + exit |
+| 谈判 Negotiation | 谈判/涨价/谈价/违约金 | 续租谈价、退租违约金 / renewal pricing, exit penalties |
+| 工位管理 Workstations | 工位/座位/利用率/空置 | 工位分配、利用率、空置 / allocation, utilization, vacancy |
+| 资产盘点 Asset audit | 资产/盘点/账实/领用/报废 | 资产台账、盘点对账 / ledger, book-vs-actual |
+| 需求提报 Requirements | 扩租/搬迁/装修/新增空间 | 需求申报、审批流转 / requests + approvals |
+| 预算管理 Budget | 预算/执行率/超支/费用 | 预算、执行率、超支预警 / budget, execution, overrun alerts |
+| 人员管理 People | 负责人/楼长/谁负责 | 空间负责人、责任对应 / site owners, accountability |
+| 驾驶舱 Dashboard | 总览/看板/KPI/健康度 | 全局指标、健康度、待办 / global KPIs, health, to-dos |
 
 每个板块的详细执行手册（含决策树、常见坑）在 `references/`。
 

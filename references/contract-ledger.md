@@ -1,4 +1,4 @@
-# Lease Ledger & Expiry Alerts · AI Playbook
+# Lease Ledger & Expiry Alerts / AI Playbook
 
 ## What users say
 "contract", "expiring", "renewal", "exit", "deposit", "ledger", "register"…
@@ -39,7 +39,7 @@ Breakpoints:
 - End with one concrete next step.
 
 ## Common pitfalls
-1. Missing lease start/end dates or seats — ask proactively.
+1. Missing lease start/end dates or seats - ask proactively.
 2. Verify amounts and terms against the original contract, not memory.
 3. Recording deposit amount without state = no deposit chain.
 4. Mixed expiry thresholds (default 30/7/0 days, not 90).

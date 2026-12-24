@@ -1,7 +1,7 @@
 # Case: Q3 budget execution ahead of time progress
 
 ## Context
-Annual budget 4.25M; by month 8 (66.7% time) spent 3.0M = 70.6% execution — overrun risk.
+Annual budget 4.25M; by month 8 (66.7% time) spent 3.0M = 70.6% execution - overrun risk.
 
 ## How this skill helps
 1. Run `scripts/budget_execution.py budget.csv --month 8` to compare execution vs time.
