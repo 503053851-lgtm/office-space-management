@@ -12,6 +12,8 @@
 
 Built for **non-technical admin staff**. Hand this folder to your AI tool and ask in plain language, for example: "I manage 8 offices, which leases are expiring soon?"
 
+**Bilingual**: trigger words, CSV headers, and status values all work in both English and Chinese.
+
 ### What it manages (11 modules)
 
 | Module | What it does |
@@ -73,6 +75,8 @@ Real data only; verify contracts against originals; never sign or pay on the use
 ## 中文
 
 行政办公空间管理工具（Agent Skill），面向**非 IT 行政人员**。把「靠人记、靠 Excel」的空间管理，变成「说一句话，AI 帮你算、扫、追、管」。
+
+**中英双语**：触发词、CSV 表头、状态值都支持中英文。
 
 ### 能管什么（11 个板块）
 
