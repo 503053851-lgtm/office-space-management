@@ -1,21 +1,20 @@
 # 发布 Checklist
 
-## 发布前
-- [x] SKILL.md：frontmatter + 触发词 + 流贯工作流 + 质量门槛
-- [x] 11 板块 references + 11 脚本 + 13 模板 + 6 案例 + 1 知识库
-- [x] self_test 11/11 + 字段一致性通过
-- [x] LICENSE（MIT）+ VERSION + CHANGELOG + agents/openai.yaml
-- [x] 多形态：Skill / 提示词包 / 知识库
-- [x] FAQ + 排障
+## 已发布
+- [x] GitHub 仓库 `503053851-lgtm/office-space-management`（public，MIT），`main` 与本地同步。
+- [x] 仓库 Description 已填；Topics 待补（见下）。
+- [x] README 回填安装命令 `npx skills add 503053851-lgtm/office-space-management`。
+- [x] `.gitignore` 排除 `__pycache__` / `.DS_Store` / `*.log`。
 
-## 发布动作（待执行）
-1. 建 GitHub 仓库 `office-space-management`，推整个目录。
-2. 补仓库 Description + Topics（office-space, administrative, agent-skill, 行政空间管理）。
-3. 补 `.gitignore`（排除 `__pycache__`、`.DS_Store`）。
-4. 提交到 skills.sh（`npx skills add <owner>/office-space-management` 可安装）。
-5. 发布后回填 skills.sh 的安装链接到 README。
+## v1.1.0 变更（2026-12-24）
+- [x] 文件名英文化：scripts / templates / references 全部英文名，knowledge 与 examples 合并进 references。
+- [x] SKILL.md frontmatter 双语（description_zh / description_en / examples_en），description 精简。
+- [x] README 英文重写并置于首位。
+- [x] self_test.py 对齐英文文件名，11/11 + 字段一致性通过。
 
-## 发布后
-- [ ] 真实 agent 里跑触发验证（已准备，待实测）
-- [ ] 提示词包在真实国产 AI 里试一次
-- [ ] 收集使用反馈，迭代 references/脚本
+## 待办
+- [ ] GitHub Topics：`office-space` `administrative` `agent-skill` `office-space-management`
+- [ ] skills.sh 提交（`npx skills add <owner>/office-space-management` 可安装）
+- [ ] 真实 agent 触发验证
+- [ ] 提示词包在真实国产 AI 试一次
+- [ ] 收集使用反馈，迭代 references / scripts

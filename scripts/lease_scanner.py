@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """合同到期扫描：输出 30 天/7 天内到期、已过期 的合同（三档口径）。
-用法: python3 合同到期扫描.py 台账.csv [--today YYYY-MM-DD]
+用法: python3 lease_scanner.py 台账.csv [--today YYYY-MM-DD]
 输入 CSV 表头: 空间编号,空间名称,Site名称,租赁到期,押金金额,押金状态
 """
 import csv, sys, os, argparse

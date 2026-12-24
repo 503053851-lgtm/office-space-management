@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """选址比价：多个候选场地按 总价/单平米/单工位 对比，点出「总价低但单工位高」的陷阱。
-用法: python3 选址比价.py 比价.csv
+用法: python3 site_comparison.py 比价.csv
 输入 CSV 表头: 候选名称,面积,工位数,月租金,物业费,位置评分(1-10),合规(是/否)
 """
 import csv, sys, os
@@ -23,7 +23,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 选址比价.py 比价.csv'); sys.exit(1)
+        print('用法: python3 site_comparison.py 比价.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     data = []
     for r in rows:

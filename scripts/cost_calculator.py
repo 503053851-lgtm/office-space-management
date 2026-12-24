@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """成本计算：单平米/单工位成本、同比降幅、降本得分。
-用法: python3 成本计算.py 输入.csv [--target 全年目标值%]
+用法: python3 cost_calculator.py 输入.csv [--target 全年目标值%]
 输入 CSV 表头: 场地名称,面积,工位数,月租金,物业费,水电费,其他成本,去年同期总成本
 """
 import csv, sys, os, argparse

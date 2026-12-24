@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """押金链追踪：按状态汇总押金（缴纳/使用中/退租验收/退还抵扣）。
-用法: python3 押金追踪.py 台账.csv
+用法: python3 deposit_tracker.py 台账.csv
 输入 CSV 表头: 空间编号,空间名称,押金金额,押金状态
 """
 import csv, sys, os
@@ -23,7 +23,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 押金追踪.py 台账.csv'); sys.exit(1)
+        print('用法: python3 deposit_tracker.py 台账.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     states = {'缴纳': [], '使用中': [], '退租验收': [], '退还抵扣': []}
     total = 0

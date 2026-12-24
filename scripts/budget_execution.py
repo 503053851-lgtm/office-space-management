@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """预算执行：执行率 vs 时间进度，标超支风险。
-用法: python3 预算执行.py 预算.csv --month 已过月数 --year-months 12
+用法: python3 budget_execution.py 预算.csv --month 已过月数 --year-months 12
 输入 CSV 表头: Site名称,年度预算,已花费
 """
 import csv, sys, os, argparse

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """工位利用率：占用率/空置率/单工位成本。
-用法: python3 工位利用率.py 工位.csv
+用法: python3 workstation_utilization.py 工位.csv
 输入 CSV 表头: 空间名称,总工位数,已占用数,空间总成本
 """
 import csv, sys, os
@@ -23,7 +23,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 工位利用率.py 工位.csv'); sys.exit(1)
+        print('用法: python3 workstation_utilization.py 工位.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     total_cap = total_occ = total_cost = 0
     print(f"{'空间':<14}{'总工位':>7}{'已占用':>7}{'占用率':>8}{'空置':>6}{'单工位成本':>10}")

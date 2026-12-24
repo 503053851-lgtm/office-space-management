@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """驾驶舱 KPI：全局指标 + 健康度判断。
-用法: python3 驾驶舱KPI.py 台账.csv
+用法: python3 dashboard_kpi.py 台账.csv
 输入 CSV 表头: 空间编号,空间名称,面积,工位数,月租金,租赁到期,押金状态
 """
 import csv, sys, os
@@ -24,7 +24,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 驾驶舱KPI.py 台账.csv'); sys.exit(1)
+        print('用法: python3 dashboard_kpi.py 台账.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     today = date.today()
     total_area = sum(float(r['面积'] or 0) for r in rows)

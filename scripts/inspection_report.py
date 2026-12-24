@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """巡检报告：按巡检结果(正常/发现问题/严重隐患) + 工单状态 汇总，生成销号闭环清单。
-用法: python3 巡检报告.py 巡检.csv
+用法: python3 inspection_report.py 巡检.csv
 输入 CSV 表头: 巡检日期,空间名称,巡检项,巡检结果,问题描述,整改责任人,整改期限,关联工单状态
 """
 import csv, sys, os
@@ -24,7 +24,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 巡检报告.py 巡检.csv'); sys.exit(1)
+        print('用法: python3 inspection_report.py 巡检.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     normal = [r for r in rows if r['巡检结果'] == '正常']
     issue = [r for r in rows if r['巡检结果'] == '发现问题']

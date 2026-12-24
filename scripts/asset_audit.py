@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """资产盘点：账面 vs 实盘，标出盘盈/盘亏。
-用法: python3 资产盘点.py 盘点表.csv
+用法: python3 asset_audit.py 盘点表.csv
 输入 CSV 表头: 资产名称,类别,账面数量,实盘数量,存放空间
 """
 import csv, sys, os
@@ -23,7 +23,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 资产盘点.py 盘点表.csv'); sys.exit(1)
+        print('用法: python3 asset_audit.py 盘点表.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     same = gain = loss = 0
     print(f"{'资产':<16}{'账面':>6}{'实盘':>6}{'差异':>6}  结果")

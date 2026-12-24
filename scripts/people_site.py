@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """人员-空间对应：检查每个 Site 是否有负责人。
-用法: python3 人员空间.py 人员.csv 空间.csv
+用法: python3 people_site.py 人员.csv 空间.csv
 人员 CSV 表头: 姓名,角色,负责Site
 空间 CSV 表头: Site名称
 """
@@ -24,7 +24,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 3:
-        print('用法: python3 人员空间.py 人员.csv 空间.csv'); sys.exit(1)
+        print('用法: python3 people_site.py 人员.csv 空间.csv'); sys.exit(1)
     people = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     sites = list(csv.DictReader(_open(sys.argv[2], encoding='utf-8-sig')))
     covered = set()

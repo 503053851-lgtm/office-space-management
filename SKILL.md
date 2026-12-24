@@ -1,6 +1,21 @@
 ---
 name: office-space-management
-description: 行政办公空间管理工具（面向非 IT 行政人员）。把「靠人记、靠 Excel」的空间管理，变成「说一句话，AI 帮你算、扫、追、管」。Use when 用户提到行政、办公室、办公场地、空间、场地、工位、资产、预算、需求、人员、面积、合同、租约、续租、退租、押金、违约金、租金、物业费、到期、台账、巡检、安全检查、隐患、整改、工单、报修、成本、降本、省钱、单平米、单工位、划不划算、选址、看房、搬迁、装修、入驻、谈判、涨价、谈价、总览、KPI、健康度、座位、会议室、利用率、使用率、空置率、房租、房费、出租方、业主、房东、签约、签约方、退租通知、免租期、押金链、盘盈亏、执行率、责任人、验收、交付、审批、产证、报表、导出、扩租、费用、等，需要帮行政人员管好办公空间时使用本技能。
+display_name: 行政空间管理
+display_name_en: Office Space Management
+description: 行政办公空间管理工具，面向非 IT 行政人员：用大白话说需求，AI 自动算成本、扫合同到期、追押金、盘资产、控预算、管工位与办公场地。Use when the user asks about office space, leases, workstations, assets, budgets, inspections, cost reduction, or site selection.
+description_zh: 说一句话，AI 帮你算成本、扫合同、追押金、盘资产、控预算、管办公空间。面向不懂技术的行政人员。
+description_en: Manage office space in plain language: compute costs, scan lease expiries, track deposits, audit assets, and control budgets for non-technical admin staff.
+examples_zh:
+- "我管 8 个办公室，帮我看看哪些合同快到期了"
+- "这个场地 300 平、80 个工位，月租 4.5 万，划不划算"
+- "帮我盘一下固定资产，账面和实际对不对得上"
+examples_en:
+- "I manage 8 offices, which leases are expiring soon?"
+- "Is this 300sqm 80-seat site worth 45k monthly rent?"
+- "Help me audit fixed assets against the ledger."
+version: 1.1.0
+allowed-tools: Bash
+author: "miya 范敏"
 ---
 
 # 行政空间管理工具（Office Space Management）
@@ -38,11 +53,11 @@ description: 行政办公空间管理工具（面向非 IT 行政人员）。把
    - 用户口述 → 让他一次性给「几个办公室，每个的面积、工位数、月租、租赁起止、押金」；一次说不全，先让他给「几个办公室 + 最关心的事」，你列个清单让他照着补。
    - 啥都没有 → 给 `templates/` 模板。
 1. **识别板块**：听用户的话，判断属于哪个板块。
-2. **查手册**：读对应 `references/` 执行手册（含决策树和坑）。
+2. **查手册**：读对应板块的执行手册（位于 `@references/` 目录，含决策树、坑、调用命令；具体文件名见下方「详细手册」列表）。
 3. **落地 + 算**（关键，别断）：
    - 把采集到的数据，按脚本要求的字段名写成临时 CSV 文件。
    - 调 `scripts/` 里的脚本算结果。
-   - 纯对话平台没有脚本 → 按 `references/专业指标与数据口径.md` 里的公式直接手算。
+   - 纯对话平台没有脚本 → 按 `@references/metrics-and-standards.md` 里的公式直接手算。
 4. **转译输出**（别把脚本原始结果直接甩给用户）：
    - 把脚本/手算结果，转成「结论先行 + 具体数字 + 一句下一步」的大白话。
    - 先给「最该先处理的三件事」，再给明细，字段名说人话。
@@ -54,8 +69,8 @@ description: 行政办公空间管理工具（面向非 IT 行政人员）。把
 
 1. 采集：让他把 8 个办公室的「名称、面积、工位、月租、租赁到期、押金」一次发来。
 2. 识别：合同台账板块。
-3. 落地：把数据写成 `/tmp/台账.csv`（字段照 `templates/合同台账模板.csv`）。
-4. 算：`python3 scripts/合同到期扫描.py /tmp/台账.csv`。
+3. 落地：把数据写成 `/tmp/台账.csv`（字段照 `templates/contract_ledger.csv`）。
+4. 算：`python3 scripts/lease_scanner.py /tmp/台账.csv`。
 5. 转译：把脚本输出「已过期 2 条、7 天内 1 条」转成大白话——「你有 3 个办公室合同要处理，最急的是 XX，还有 3 天到期，建议今天启动续租谈判」。
 
 
@@ -84,23 +99,23 @@ description: 行政办公空间管理工具（面向非 IT 行政人员）。把
 
 不管几个办公室，核心字段和口径都一样：面积、工位数、月租金、租赁起止、押金，以及单平米/单工位成本。
 
-## 工具脚本（11 个，AI 自动调用）
+## 工具脚本（11 个，AI 通过 Bash 调用）
 
-| 脚本 | 作用 |
-|---|---|
-| `scripts/成本计算.py` | 单平米/单工位成本、同比降幅、降本得分 |
-| `scripts/合同到期扫描.py` | 30/7 天/当天/已过期四档 |
-| `scripts/押金追踪.py` | 按「缴纳/使用中/退租验收/退还抵扣」汇总 |
-| `scripts/选址比价.py` | 多候选比价，点出单工位陷阱 |
-| `scripts/巡检报告.py` | 巡检结果 + 未闭环催办 |
-| `scripts/工位利用率.py` | 占用率/空置率/单工位成本 |
-| `scripts/资产盘点.py` | 账面 vs 实盘，标盘盈/盘亏 |
-| `scripts/需求汇总.py` | 按类型/状态汇总需求 |
-| `scripts/预算执行.py` | 执行率 vs 时间进度，标超支 |
-| `scripts/人员空间.py` | 查 Site 是否有负责人 |
-| `scripts/驾驶舱KPI.py` | 全局 KPI + 健康度 + 待办 |
+| 脚本 | 作用 | 调用命令 |
+|---|---|---|
+| `scripts/cost_calculator.py` | 单平米/单工位成本、同比降幅、降本得分 | `python3 scripts/cost_calculator.py 成本.csv --target 目标值%` |
+| `scripts/lease_scanner.py` | 30/7 天/当天/已过期四档 | `python3 scripts/lease_scanner.py 台账.csv --today YYYY-MM-DD` |
+| `scripts/deposit_tracker.py` | 押金链四态汇总 | `python3 scripts/deposit_tracker.py 台账.csv` |
+| `scripts/site_comparison.py` | 多候选比价，点单工位陷阱 | `python3 scripts/site_comparison.py 比价.csv` |
+| `scripts/inspection_report.py` | 巡检结果 + 未闭环催办 | `python3 scripts/inspection_report.py 巡检.csv` |
+| `scripts/workstation_utilization.py` | 占用率/空置率/单工位成本 | `python3 scripts/workstation_utilization.py 工位.csv` |
+| `scripts/asset_audit.py` | 账面 vs 实盘，标盘盈/盘亏 | `python3 scripts/asset_audit.py 盘点表.csv` |
+| `scripts/requirement_summary.py` | 按类型/状态汇总需求 | `python3 scripts/requirement_summary.py 需求.csv` |
+| `scripts/budget_execution.py` | 执行率 vs 时间进度，标超支 | `python3 scripts/budget_execution.py 预算.csv --month 已过月数` |
+| `scripts/people_site.py` | 查 Site 是否有负责人 | `python3 scripts/people_site.py 人员.csv 空间.csv` |
+| `scripts/dashboard_kpi.py` | 全局 KPI + 健康度 + 待办 | `python3 scripts/dashboard_kpi.py 台账.csv` |
 
-脚本输入输出格式见各自文件顶部 docstring。改完脚本后跑 `python3 scripts/self_test.py` 自检。
+脚本输入输出格式见各自文件顶部 docstring；改完脚本后跑 `python3 scripts/self_test.py` 自检。
 
 ## 输出标准（质量门槛，不达标不交付）
 
@@ -116,13 +131,12 @@ description: 行政办公空间管理工具（面向非 IT 行政人员）。把
 - 合同、金额、法务条款查原件，不凭记忆，不编造。
 - 只做专业判断，不替用户对外承诺、签约、付款。
 
-## 详细手册（按需加载）
+## 详细手册（按需加载，AI 用 @ 引用读取）
 
-- 板块执行手册：`references/` 11 个（含决策树、坑）。
-- 统一数据口径：`references/专业指标与数据口径.md`。
-- 模板：`templates/` 12 个（台账/成本/巡检/工位/资产/需求/预算/人员/比价/KPI/退租清单/续租清单）。
-- 真实案例：`examples/` 6 个（合同台账优化、续租谈判、工位利用率优化、资产盘点账实不符、预算执行超支、驾驶舱全局决策）。
-- 领域知识：`knowledge/行政空间管理指标标准.md`。
-- 非 IT 上手：`QUICKSTART.md`；装完直接复制 `STARTER-PROMPTS.md` 里的提示词开始用。
+- 板块执行手册 11 个：`@references/contract-ledger.md`、`@references/cost-reduction.md`、`@references/inspection-workorder.md`、`@references/project-exit.md`、`@references/negotiation.md`、`@references/workstation-management.md`、`@references/asset-audit.md`、`@references/requirement.md`、`@references/budget-management.md`、`@references/people-management.md`、`@references/dashboard.md`。
+- 统一数据口径：`@references/metrics-and-standards.md`。
+- 领域知识：`@references/domain-knowledge.md`。
+- 真实案例：`@references/contract-ledger-optimization.md` 等 6 个 case 文件。
+- 模板 13 个：`templates/contract_ledger.csv`、`templates/cost_table.csv`、`templates/inspection_table.csv`、`templates/workstation_summary.csv`、`templates/asset_audit.csv`、`templates/requirement_form.csv`、`templates/budget_execution.csv`、`templates/people_assignment.csv`、`templates/site_comparison.csv`、`templates/kpi_dashboard.md`、`templates/exit_checklist.md`、`templates/renewal_negotiation.md`、`templates/workstation_assignment.csv`。
 
 > 本 skill 离线即可独立使用，不需要任何外部系统或账号。

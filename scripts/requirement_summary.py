@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """需求汇总：按类型/状态汇总需求提报。
-用法: python3 需求汇总.py 需求.csv
+用法: python3 requirement_summary.py 需求.csv
 输入 CSV 表头: 需求标题,类型,空间,面积,状态,提报人
 """
 import csv, sys, os
@@ -23,7 +23,7 @@ def _open(path, **kwargs):
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 需求汇总.py 需求.csv'); sys.exit(1)
+        print('用法: python3 requirement_summary.py 需求.csv'); sys.exit(1)
     rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
     by_type, by_status = {}, {}
     for r in rows:
