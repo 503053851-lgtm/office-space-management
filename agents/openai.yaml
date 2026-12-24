@@ -1,4 +1,0 @@
-interface:
-  display_name: "行政空间管理"
-  short_description: "说一句话，AI 帮你算成本、扫合同、追押金、盘资产、控预算、管办公空间"
-  default_prompt: "使用 office-space-management，帮我把办公空间的合同、成本、巡检、工位、资产、预算、退租、人员管清楚。先给结论和最该先处理的三件事，再给明细。"
