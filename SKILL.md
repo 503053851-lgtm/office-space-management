@@ -4,7 +4,7 @@ display_name: 行政空间管理
 display_name_en: Office Space Management
 description: 行政办公空间管理工具，面向非 IT 行政人员：用大白话说需求，AI 自动算成本、扫合同到期、追押金、盘资产、控预算、管工位与办公场地。Use when the user asks about office space, leases, workstations, assets, budgets, inspections, cost reduction, or site selection.
 description_zh: 说一句话，AI 帮你算成本、扫合同、追押金、盘资产、控预算、管办公空间。面向不懂技术的行政人员。
-description_en: Manage office space in plain language: compute costs, scan lease expiries, track deposits, audit assets, and control budgets for non-technical admin staff.
+description_en: "Manage office space in plain language: compute costs, scan lease expiries, track deposits, audit assets, and control budgets for non-technical admin staff."
 examples_zh:
 - "我管 8 个办公室，帮我看看哪些合同快到期了"
 - "这个场地 300 平、80 个工位，月租 4.5 万，划不划算"
