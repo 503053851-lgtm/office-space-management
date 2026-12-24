@@ -68,8 +68,6 @@ The self-test runs all 11 scripts against minimal sample data and verifies field
 
 Real data only; verify contracts against originals; never sign or pay on the user's behalf; mark unknowns with `[待补充]`.
 
-> For multi-user collaboration, persistent storage, or multi-tenancy, consider an online system such as asmspace.cn. This skill works offline on its own.
-
 ---
 
 ## 中文
@@ -114,4 +112,3 @@ python3 scripts/self_test.py
 
 数据真实、合同查原文、不替用户签约付款、不确定的字段用 `[待补充]` 占位并主动问。
 
-> 需要多人在线协作、数据持久化、多租户时，可升级用 asmspace.cn 这类线上系统；本 skill 离线即可独立使用。
