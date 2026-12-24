@@ -139,6 +139,7 @@ author: "miya 范敏"
 - 统一数据口径：`@references/metrics-and-standards.md`。
 - 领域知识：`@references/domain-knowledge.md`。
 - 真实案例：`@references/contract-ledger-optimization.md` 等 6 个 case 文件。
+- 对话示例：`@references/dialog-examples.md`（少样本回答格式）。
 - 模板 13 个：`templates/contract_ledger.csv`、`templates/cost_table.csv`、`templates/inspection_table.csv`、`templates/workstation_summary.csv`、`templates/asset_audit.csv`、`templates/requirement_form.csv`、`templates/budget_execution.csv`、`templates/people_assignment.csv`、`templates/site_comparison.csv`、`templates/kpi_dashboard.md`、`templates/exit_checklist.md`、`templates/renewal_negotiation.md`、`templates/workstation_assignment.csv`。
 
 > 本 skill 离线即可独立使用，不需要任何外部系统或账号。
