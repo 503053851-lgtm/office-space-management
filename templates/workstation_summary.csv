@@ -1,2 +1,2 @@
-﻿空间名称,总工位数,已占用数,空间总成本
-示例-总部办公区,80,60,61000
+space_name,total_seats,occupied_seats,total_cost
+HQ office,80,60,61000

@@ -1,18 +1,18 @@
-# 续租谈判准备清单
+# Renewal Negotiation Checklist
 
-## 数据准备（3 个数）
-1. 市场单价：同区域同品质写字楼挂牌价 = ____
-2. 周边成交价：近期实际成交案例 = ____
-3. 我方历史成本：现付租金 / 续租后单平米、单工位成本 = ____
+## Data preparation (3 numbers)
+1. Market rate: comparable building asking price = ____
+2. Recent transaction price: actual nearby deals = ____
+3. Our historical cost: current rent / projected per-sqm and per-seat = ____
 
-## 谈判目标
-- 目标涨幅：≤ ____ %
-- 底线涨幅：≤ ____ %
-- 底线租期 / 免租期：____
+## Targets
+- Target increase: ≤ ____ %
+- Floor increase: ≤ ____ %
+- Floor term / rent-free: ____
 
-## 话术
-开场：「我把同区域三组数据拉了一下，我现在的续租价其实已经到市场偏高了，咱们按市场价来。」
+## Opening line
+"I pulled three sets of data for the area — our renewal price is already at the high end of the market. Let's price to market."
 
-## 让步边界
-- 涨幅每让 1%，换什么（免租期 / 租期 / 付款方式）
-- 到底线就停，不无限让
+## Concession boundary
+- What each 1% buys (rent-free / term / payment terms)
+- Stop at the floor; do not concede indefinitely

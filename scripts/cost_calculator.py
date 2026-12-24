@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""成本计算：单平米/单工位成本、同比降幅、降本得分。
-用法: python3 cost_calculator.py 输入.csv [--target 全年目标值%]
-输入 CSV 表头: 场地名称,面积,工位数,月租金,物业费,水电费,其他成本,去年同期总成本
+"""Cost calculator: cost per sqm / per seat, year-over-year change, reduction score.
+Usage: python3 cost_calculator.py input.csv [--target annual_target_pct]
+CSV headers (Chinese or English): site_name, area, seats, monthly_rent, property_fee, utilities, other_costs, prior_year_cost
 """
 import csv, sys, os, argparse
+from _i18n import normalize
 
 
 def _open(path, **kwargs):
     import io
     if not os.path.exists(path):
-        print(f'文件不存在：{path}')
+        print(f'File not found: {path}')
         sys.exit(1)
     raw = open(path, 'rb').read()
     for enc in (kwargs.get('encoding', 'utf-8-sig'), 'gb18030', 'utf-8'):
@@ -18,39 +19,38 @@ def _open(path, **kwargs):
             return io.StringIO(raw.decode(enc))
         except UnicodeDecodeError:
             continue
-    print(f'无法识别文件编码：{path}')
+    print(f'Cannot decode file: {path}')
     sys.exit(1)
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('csv_path')
-    ap.add_argument('--target', type=float, default=None, help='全年降本目标值(%), 用于算降本得分')
+    ap.add_argument('--target', type=float, default=None, help='annual cost-reduction target (%), for scoring')
     args = ap.parse_args()
-    rows = list(csv.DictReader(_open(args.csv_path, encoding='utf-8-sig')))
-    print(f"{'场地':<14}{'面积':>6}{'工位':>6}{'总成本':>10}{'单平米':>9}{'单工位':>9}{'同比降幅':>10}")
-    print('-' * 70)
+    rows = [normalize(r) for r in csv.DictReader(_open(args.csv_path, encoding='utf-8-sig'))]
+    print(f"{'Site':<16}{'Area':>8}{'Seats':>7}{'Total':>12}{'Cost/sqm':>11}{'Cost/seat':>11}{'YoY':>9}")
+    print('-' * 74)
     for r in rows:
-        area = float(r.get('面积','0') or 0); cap = float(r.get('工位数','0') or 0)
-        rent = float(r.get('月租金','0') or 0); prop = float(r.get('物业费','0') or 0)
-        util = float(r.get('水电费','0') or 0); other = float(r.get('其他成本','0') or 0)
+        area = float(r.get('area', '0') or 0); seats = float(r.get('seats', '0') or 0)
+        rent = float(r.get('monthly_rent', '0') or 0); prop = float(r.get('property_fee', '0') or 0)
+        util = float(r.get('utilities', '0') or 0); other = float(r.get('other_costs', '0') or 0)
         total = rent + prop + util + other
         per_sqm = total / area if area else 0
-        per_seat = total / cap if cap else 0
-        last = float(r.get('去年同期总成本','0') or 0)
-        drop = (last - total) / last * 100 if last else 0
-        print(f"{r.get('场地名称',''):<14}{area:>6.0f}{cap:>6.0f}{total:>10.0f}{per_sqm:>9.2f}{per_seat:>9.2f}{drop:>9.2f}%")
+        per_seat = total / seats if seats else 0
+        last = float(r.get('prior_year_cost', '0') or 0)
+        yoy = (last - total) / last * 100 if last else 0
+        print(f"{r.get('site_name', ''):<16}{area:>8.0f}{seats:>7.0f}{total:>12.0f}{per_sqm:>11.2f}{per_seat:>11.2f}{yoy:>8.1f}%")
     if args.target is not None:
         if args.target == 0:
-            print('\n提示：降本目标值不能为 0，跳过降本得分。')
+            print('\nNote: reduction target cannot be 0; skipped scoring.')
             return
-        print('\n降本考核(基准值=全年目标值 {}%)：'.format(args.target))
+        print(f'\nReduction score (baseline = {args.target}% annual target):')
         for r in rows:
-            area = float(r.get('面积','0') or 0); cap = float(r.get('工位数','0') or 0)
-            total = float(r.get('月租金','0') or 0)+float(r.get('物业费','0') or 0)+float(r.get('水电费','0') or 0)+float(r.get('其他成本','0') or 0)
-            last = float(r.get('去年同期总成本','0') or 0)
-            drop = (last-total)/last*100 if last else 0
-            score = max(0, min(100, drop/args.target*50))
-            print(f"  {r.get('场地名称','')}: 降幅{drop:.2f}% -> 得分 {score:.1f}")
+            total = sum(float(r.get(k, '0') or 0) for k in ('monthly_rent', 'property_fee', 'utilities', 'other_costs'))
+            last = float(r.get('prior_year_cost', '0') or 0)
+            yoy = (last - total) / last * 100 if last else 0
+            score = max(0, min(100, yoy / args.target * 50))
+            print(f"  {r.get('site_name', '')}: YoY {yoy:.2f}% -> score {score:.1f}")
 
 if __name__ == '__main__':
     main()

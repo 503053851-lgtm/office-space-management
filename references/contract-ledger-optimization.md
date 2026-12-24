@@ -1,19 +1,19 @@
-# 案例：8 场地公司的合同台账优化
+# Case: lease-ledger cleanup for an 8-site portfolio
 
-## 背景
-一家区域行政负责人管 8 个 Site、18 个空间，合同到期日、押金、租金散在 Excel 和脑子记。
+## Context
+A regional admin runs 8 sites / 18 spaces with expiry dates, deposits, and rent scattered across Excel and memory.
 
-## 用这个 skill 怎么解决
-1. 先让 AI 收齐每份合同的关键字段（空间编号/面积/工位/月租/起止日期/押金），汇总成一张台账。
-2. 跑 `scripts/lease_scanner.py 台账.csv`，30 天/7 天/当天三档提醒，立刻揪出「还有 3 天到期还没启动续租」的漏项。
-3. 跑 `scripts/deposit_tracker.py 台账.csv`，一眼看到「退租验收」阶段的押金还没跟进退还。
+## How this skill helps
+1. Collect the key fields for every lease, then build one ledger.
+2. Run `scripts/lease_scanner.py ledger.csv` for 30d/7d/day-of alerts and catch "3 days left, no renewal started".
+3. Run `scripts/deposit_tracker.py ledger.csv` to spot deposits stuck in exit inspection.
 
-## 结果
-- 到期漏项从「靠人记」变成「30 天自动预警」。
-- 押金从「只记一个死数字」变成「能查到在哪个状态」。
-- 续租谈判提前拿到「3 个数」，不再被动。
+## Result
+- Expiry tracking moves from memory to automatic 30-day alerts.
+- Deposits become traceable by state instead of a dead number.
+- Renewal starts with the "3 numbers" instead of reacting late.
 
-## 数据口径
-- 单平米成本 = 总成本 ÷ 面积；单工位成本 = 总成本 ÷ 工位数。
-- 到期提醒：30 天预警 / 7 天告警 / 当天紧急。
-- 押金状态：缴纳 → 使用中 → 退租验收 → 退还抵扣。
+## Data definitions
+- cost per sqm = total cost ÷ area; cost per seat = total cost ÷ seats.
+- alerts: 30d warning / 7d alert / day-of urgent.
+- deposit states: paid → held → exit_inspection → refunded.

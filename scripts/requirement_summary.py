@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""需求汇总：按类型/状态汇总需求提报。
-用法: python3 requirement_summary.py 需求.csv
-输入 CSV 表头: 需求标题,类型,空间,面积,状态,提报人
+"""Requirement summary: group requests by type / status.
+Usage: python3 requirement_summary.py requests.csv
+CSV headers (Chinese or English): title, type, space, area, status, requester
 """
 import csv, sys, os
+from _i18n import normalize, val
 
 
 def _open(path, **kwargs):
     import io
     if not os.path.exists(path):
-        print(f'文件不存在：{path}')
+        print(f'File not found: {path}')
         sys.exit(1)
     raw = open(path, 'rb').read()
     for enc in (kwargs.get('encoding', 'utf-8-sig'), 'gb18030', 'utf-8'):
@@ -18,26 +19,30 @@ def _open(path, **kwargs):
             return io.StringIO(raw.decode(enc))
         except UnicodeDecodeError:
             continue
-    print(f'无法识别文件编码：{path}')
+    print(f'Cannot decode file: {path}')
     sys.exit(1)
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 requirement_summary.py 需求.csv'); sys.exit(1)
-    rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
+        print('Usage: python3 requirement_summary.py requests.csv')
+        sys.exit(1)
+    rows = [normalize(r) for r in csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig'))]
     by_type, by_status = {}, {}
     for r in rows:
-        by_type[r['类型']] = by_type.get(r['类型'], 0) + 1
-        by_status[r['状态']] = by_status.get(r['状态'], 0) + 1
-    print(f"需求总数: {len(rows)}\n")
-    print("按类型:")
-    for k, v in by_type.items(): print(f"  {k}: {v}")
-    print("\n按状态:")
-    for k, v in by_status.items(): print(f"  {k}: {v}")
-    pending = [r for r in rows if r['状态'] in ('待审批','审批中')]
+        by_type[r['type']] = by_type.get(r['type'], 0) + 1
+        by_status[r['status']] = by_status.get(r['status'], 0) + 1
+    print(f"Total requests: {len(rows)}\n")
+    print("By type:")
+    for k, v in by_type.items():
+        print(f"  {k}: {v}")
+    print("\nBy status:")
+    for k, v in by_status.items():
+        print(f"  {k}: {v}")
+    pending = [r for r in rows if val(r['status']) in ('pending_approval', 'in_review')]
     if pending:
-        print("\n待审批需求:")
-        for r in pending: print(f"  - {r['需求标题']} ({r['类型']}, {r['面积']}㎡, 提报人 {r['提报人']})")
+        print("\nPending approval:")
+        for r in pending:
+            print(f"  - {r['title']} ({r['type']}, {r['area']} sqm, requester {r['requester']})")
 
 if __name__ == '__main__':
     main()

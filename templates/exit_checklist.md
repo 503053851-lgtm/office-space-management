@@ -1,19 +1,19 @@
-# 退租交接清单（四阶段）
+# Exit Handover Checklist (4 stages)
 
-## 阶段一 · 退租需求
-- [ ] 明确退租原因、目标退租日
-- [ ] 核对合同到期日、退租通知期（提前 1-3 个月书面通知）
+## Stage 1 · Exit request
+- [ ] Confirm exit reason and target exit date
+- [ ] Check lease expiry and notice period (1-3 months written notice)
 
-## 阶段二 · 退租方案
-- [ ] 恢复原状要求（装修/设备/墙面）
-- [ ] 设备/装修归属清单
-- [ ] 违约金核算（核合同条款 + 实际损失，不是对方开口多少给多少）
+## Stage 2 · Exit plan
+- [ ] Reinstatement requirements (fit-out / equipment / walls)
+- [ ] Equipment and fit-out ownership list
+- [ ] Penalty calculation (verify contract terms + actual loss, not the landlord's ask)
 
-## 阶段三 · 退款时间
-- [ ] 押金退还时间节点
-- [ ] 水电/物业费结清
+## Stage 3 · Refund timing
+- [ ] Deposit refund date
+- [ ] Settle utilities and property fees
 
-## 阶段四 · 退租结束
-- [ ] 交房验收签字
-- [ ] 押金状态改为「退还抵扣」
-- [ ] 台账销号归档
+## Stage 4 · Exit close
+- [ ] Handover inspection signed
+- [ ] Set deposit status to "refunded"
+- [ ] Close and archive the ledger entry

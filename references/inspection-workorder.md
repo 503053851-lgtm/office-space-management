@@ -1,37 +1,37 @@
-# 巡检与工单闭环 · AI 执行手册
+# Inspection & Work-Order Closure · AI Playbook
 
-## 用户会怎么说
-「巡检」「安全检查」「隐患」「整改」「工单」「报修」「消防」「查隐患」……
+## What users say
+"inspection", "safety check", "hazard", "rectification", "work order", "maintenance request", "fire safety"…
 
-## 你要做（步骤）
-1. 生成巡检清单，覆盖常见项：消防通道/器材、电气线路、设施设备、环境卫生、安全标识等。
-2. 巡检结果分三档：正常 / 发现问题 / 严重隐患。
-3. 发现问题或严重隐患，自动转工单。工单状态四档：待处理 / 处理中 / 已完成 / 已取消。
-4. 每处隐患落到「巡检结果 → 对应工单 → 整改 → 销号」，完成一项销号一项。优先调脚本 `python3 scripts/inspection_report.py 巡检.csv` 汇总。
+## Steps
+1. Generate an inspection checklist: fire exits/equipment, electrical, facilities, housekeeping, safety signage.
+2. Three result levels: normal / issue / critical.
+3. Issues or critical items become work orders. Four statuses: pending / in_progress / done / cancelled.
+4. Every hazard follows: result → work order → rectification → closure. Prefer `python3 scripts/inspection_report.py inspection.csv`.
 
-## 决策树：巡检结果怎么处理
+## Decision tree
 
 ```
-巡检结果？
-├─ 正常 → 记录，结束
-├─ 发现问题 → 建工单（待处理）→ 定责任人 + 期限 → 整改 → 复查销号
-└─ 严重隐患 → 立即建工单（高优先级）→ 当天处理 → 整改 → 复查销号
+Inspection result?
+├─ normal → record, done
+├─ issue → create work order (pending) → owner + due date → rectify → re-inspect and close
+└─ critical → create high-priority work order → same day → rectify → re-inspect and close
 ```
 
-## 核心原则
-- 巡检的价值不是「查了」，是「查到的问题最后都关了」。
-- 正常 / 发现问题 / 严重隐患 是巡检的「结果」；待处理 / 处理中 / 已完成 / 已取消 是转成工单后的「进度」。两层不要混。
-- 未闭环项（待处理/处理中）必须催办，不能只记不跟。
+## Core principles
+- The value is not "inspected", it is "everything found was closed".
+- "result" (normal/issue/critical) and "work-order status" (pending/in_progress/done) are two layers — do not mix them.
+- Open items must be chased, not just recorded.
 
-## 输出格式
-- 先给结论：「这次巡检共发现 N 处问题，其中严重隐患 X 处，已完成 Y 处，还有 Z 处未闭环，最紧急的是 XX」。
-- 再给清单表。
-- 对未销号项，给出催办话术或下一步。
+## Output format
+- Lead with the conclusion: "N issues, X critical, Y closed, Z open; most urgent is …"
+- Then the list.
+- Give a follow-up script for open items.
 
-## 常见坑（6 个）
-1. 巡检项太笼统（只写「安全」），要拆到可检查的具体项。
-2. 只记「有问题」不记「谁负责、什么时候改完」，等于没闭环。
-3. 把「巡检结果」和「工单状态」当成同一个字段。
-4. 严重隐患和一般问题不区分优先级，都拖。
-5. 只查不复查，整改完没销号，台账一直挂着。
-6. 未闭环项不催办，巡检白做。
+## Common pitfalls
+1. Checklist items too vague.
+2. Recording "there is a problem" without owner and due date.
+3. Treating result and work-order status as the same field.
+4. Not prioritizing critical over normal.
+5. No re-inspection/closure after rectification.
+6. Not chasing open items.

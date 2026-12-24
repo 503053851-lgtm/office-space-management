@@ -1,43 +1,41 @@
-# 驾驶舱（数据看板） · AI 执行手册
+# Dashboard · AI Playbook
 
-## 用户会怎么说
-「总览」「看板」「KPI」「整体情况」「健康度」「趋势」「一眼看全」……
+## What users say
+"overview", "dashboard", "KPI", "overall status", "health", "trend", "one glance"…
 
-## 你要做（步骤）
-1. 汇总全局 KPI（优先调脚本 `python3 scripts/dashboard_kpi.py` 或直接算）：
-   - 空间总数、总面积、总工位
-   - 总月租、单平米成本、单工位成本
-   - 合同临期数、工单待处理数、巡检隐患数、退租进行数
-   - 成本同比趋势
-2. 给健康度判断：哪些指标正常、哪些预警、哪些危险。
-3. 给「最该先处理的三件事」和全局一句话结论。
+## Steps
+1. Aggregate global KPIs, prefer `python3 scripts/dashboard_kpi.py ledger.csv`:
+   - spaces, total area, total seats
+   - total monthly rent, per-sqm, per-seat
+   - leases expiring, open work orders, inspection hazards, exits in progress
+   - cost trend
+2. Health judgment: normal / warning / danger.
+3. Give "top 3 things to handle" + one-line conclusion.
 
-## KPI 健康度参考（阈值可调）
+## KPI health thresholds (tunable)
 
-| 指标 | 健康 | 预警 | 危险 |
+| Metric | Healthy | Warning | Danger |
 |---|---|---|---|
-| 合同 30 天内到期占比 | <10% | 10-30% | >30% |
-| 工单待处理占比 | <20% | 20-40% | >40% |
-| 巡检严重隐患 | 0 | 1-2 | ≥3 |
-| 空间空置率 | <10% | 10-25% | >25% |
+| leases expiring within 30 days | <10% | 10-30% | >30% |
+| open work orders | <20% | 20-40% | >40% |
+| critical inspection hazards | 0 | 1-2 | ≥3 |
+| vacancy rate | <10% | 10-25% | >25% |
 
-## 输出格式
-- 先给全局一句话结论 + 「最该先处理的三件事」。
-- 再给 KPI 看板（指标、当前值、健康度）。
-- 给一句风险提示。
+## Single-office adaptation
 
-## 常见坑（5 个）
-1. 只堆数字，不给「哪些正常、哪些危险」的判断。
-2. KPI 没有健康度阈值，看不出问题。
-3. 只报当前值，不看趋势（同比/环比）。
-4. 数据没关联（空间/成本/工单/巡检各算各的）。
-5. 驾驶舱数据不更新，用旧数据汇报。
+With one office, simplify to "single-office health":
+- Key numbers: area, seats, rent, per-sqm, per-seat, days to expiry, deposit status.
+- Judgment: per-seat vs area reference, lease near expiry, deposit stuck.
+- Output: "per-seat X/month, Z% above reference, N days to expiry, deposit held." Then top 1-2 actions.
 
+## Output format
+- Lead with a one-line conclusion + top 3 to handle.
+- Then the KPI board (metric, value, health).
+- Give a risk note.
 
-## 单办公室适配
-
-只有一个办公室时，驾驶舱简化为「单个办公室的健康度」，不用 Site 汇总：
-
-- 关键数：面积、工位数、月租、单平米成本、单工位成本、合同到期剩余天数、押金状态。
-- 判断：单工位成本对比你所在区域参考值，偏高/偏低多少；合同是否快到期；押金是否卡在退租验收。
-- 输出：「你这个办公室单工位成本 X 元/月，比区域参考值偏高 Z%，合同还有 N 天到期，押金还在使用中。」然后给最该处理的 1-2 件事。
+## Common pitfalls
+1. Dumping numbers without health judgment.
+2. No thresholds.
+3. Current value only, no trend.
+4. Disconnected data (space/cost/work-order/inspection computed separately).
+5. Stale dashboard data.

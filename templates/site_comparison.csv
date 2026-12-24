@@ -1,4 +1,4 @@
-﻿候选名称,面积,工位数,月租金,物业费,位置评分(1-10),合规(是/否)
-候选A-市中心,300,80,45000,6000,9,是
-候选B-产业园,350,90,40000,5000,6,是
-候选C-郊区,500,100,35000,3000,4,否
+candidate_name,area,seats,monthly_rent,property_fee,location_score,compliant
+Candidate A - downtown,300,80,45000,6000,9,yes
+Candidate B - tech park,350,90,40000,5000,6,yes
+Candidate C - suburb,500,100,35000,3000,4,no

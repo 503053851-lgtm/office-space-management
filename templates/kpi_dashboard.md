@@ -1,14 +1,14 @@
-# 空间管理 KPI 看板
+# Space Management KPI Dashboard
 
-| 指标 | 当前值 | 健康度 |
+| Metric | Current | Health |
 |---|---|---|
-| 空间总数 | — | — |
-| 总面积 / 总工位 | — | — |
-| 总月租 / 单平米 / 单工位 | — | — |
-| 合同 30 天内到期 | — | — |
-| 工单待处理 | — | — |
-| 巡检严重隐患 | — | — |
-| 押金退租验收中 | — | — |
-| 空间空置率 | — | — |
+| Total spaces | — | — |
+| Total area / total seats | — | — |
+| Total monthly rent / per sqm / per seat | — | — |
+| Leases expiring within 30 days | — | — |
+| Open work orders | — | — |
+| Critical inspection hazards | — | — |
+| Deposits in exit inspection | — | — |
+| Vacancy rate | — | — |
 
-> 健康度参考：合同临期<10% 健康、10-30% 预警、>30% 危险；空置率<10% 健康、10-25% 预警、>25% 危险。
+> Health reference: expiring <10% healthy, 10-30% warning, >30% danger; vacancy <10% healthy, 10-25% warning, >25% danger.

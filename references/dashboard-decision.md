@@ -1,19 +1,19 @@
-# 案例：全局看板，管理者一眼看要处理什么
+# Case: one dashboard for what to handle next
 
-## 背景
-管理者想快速了解 8 个 Site 的整体情况：有没有合同快到期、押金卡住、工单积压、隐患没闭环。
+## Context
+A manager wants a quick view of 8 sites: expiring leases, stuck deposits, backlogged work orders, unclosed hazards.
 
-## 用这个工具怎么解决
-1. 跑 `scripts/dashboard_kpi.py 台账.csv`，自动汇总全局 KPI。
-2. 输出「最该先处理的三件事」，按紧急度排：
-   - 合同 30 天内到期 N 个
-   - 押金退租验收 M 笔待跟进
-   - 巡检严重隐患 K 处未闭环
-3. 管理者按这个清单直接安排工作，不用自己翻明细。
+## How this skill helps
+1. Run `scripts/dashboard_kpi.py ledger.csv` to aggregate global KPIs.
+2. Output "top 3 to handle" by urgency:
+   - N leases expiring within 30 days
+   - M deposits in exit inspection
+   - K critical hazards unclosed
+3. The manager assigns work directly from the list.
 
-## 结果
-- 从「翻一堆表」变成「看一张 KPI + 三个待办」，决策时间从半天缩到 10 分钟。
+## Result
+- From "flipping through tables" to "one KPI + three to-dos"; decision time drops from half a day to 10 minutes.
 
-## 关键
-- 驾驶舱的价值是「健康度判断 + 待办清单」，不是「堆数字」。
-- 每个指标要有健康/预警/危险阈值，否则看不出问题。
+## Key
+- The dashboard's value is "health + to-do list", not "pile of numbers".
+- Every metric needs healthy/warning/danger thresholds.

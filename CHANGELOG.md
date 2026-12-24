@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-24)
+
+- 全球客户可用：脚本/模板/手册全英文化，CSV 表头与状态值中英双语识别。
+- 新增 `scripts/_i18n.py` 统一表头/取值双语映射；11 个脚本输出改英文，同时兼容中文输入。
+- SKILL.md 正文触发词、板块表、脚本表双语；20 个 references 手册与 3 个 md 模板翻译为英文。
+- self_test 增加中英双语回归：English 11/11、Chinese 11/11、字段一致性通过。
+
 ## 1.1.0 (2026-12-24)
 
 - 全球客户适配：README 英文重写并置于首位，SKILL.md frontmatter 双语（description_zh / description_en / examples_en）。

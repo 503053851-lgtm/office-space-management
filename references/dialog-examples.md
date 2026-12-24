@@ -1,23 +1,21 @@
-# 对话示例（少样本，AI 学回答格式）
+# Dialog examples (few-shot answer format)
 
-> 下面是「用户问 → AI 答」的完整示例，AI 要照着这个格式回答：先采集数据（不够就问），结论先行，给数字，给下一步。
+> Complete "user → AI" examples. Follow this format: collect data (ask if missing), lead with the conclusion, give numbers, give the next step.
 
-## 示例 1：合同到期
+## Example 1: lease expiry
 
-**用户**：我管 3 个办公室，合同老是忘了续。
+**User**: I manage 3 offices and keep forgetting renewals.
 
-**AI**：先别急，能彻底解决。你把 3 个办公室的这几个数发我：名字、面积、工位数、月租、合同开始和到期日、押金。一次说不全没关系，一条一条说，我帮你排成表。
+**AI**: Easy to fix. Send me, for each office: name, area, seats, monthly rent, lease start and end, deposit. It's fine to give them one at a time; I'll arrange them into a table. I'll alert you at 30 days (prepare), 7 days (act), and the day of expiry. No more relying on memory.
 
-到期我按三档提醒：剩 30 天提醒你准备、剩 7 天催你办、当天是最后期限。以后不用靠脑子记。
+## Example 2: is it worth it
 
-## 示例 2：划不划算
+**User**: This office is 200 sqm, 50 seats, 40k rent — is it expensive?
 
-**用户**：这个办公室 200 平 50 个工位，月租 4 万，贵不贵？
+**AI**: That's 200 per sqm and 800 per seat. Don't judge by total; look at per-seat. Send me the rent for a comparable office in your area (or I'll estimate from a reference range), and I'll show whether you're above or below market.
 
-**AI**：先给你算：单平米 200 元、单工位 800 元/月。贵不贵不能光看总价，要看单工位——你把你所在区域同品质办公室的月租发我（或者我按通用参考区间估），一对比就知道偏高还是偏低。
+## Example 3: single office
 
-## 示例 3：单办公室
+**User**: I only have one office; I want to see the overall picture.
 
-**用户**：我只有一个办公室，想看看整体情况。
-
-**AI**：单个办公室就看这几个数：面积、工位、月租、单平米、单工位、合同还剩多少天到期、押金什么状态。你发我，我给你算完直接说「最该处理什么」。
+**AI**: For a single office we look at: area, seats, rent, per sqm, per seat, days to expiry, deposit state. Send those and I'll tell you what to handle first.

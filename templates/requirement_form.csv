@@ -1,3 +1,3 @@
-﻿需求标题,类型,空间,面积,状态,提报人,审批人
-深圳研发扩租200㎡,扩租,深圳研发,200,待审批,王强,张伟
-北京行政部合并空间,合并,北京总部,0,已批准,刘敏,张伟
+title,type,space,area,status,requester,approver
+Shenzhen R&D expansion 200sqm,expansion,Shenzhen R&D,200,pending_approval,Wang Qiang,Zhang Wei
+Beijing admin space consolidation,consolidation,Beijing HQ,0,approved,Liu Min,Zhang Wei

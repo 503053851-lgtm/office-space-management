@@ -1,40 +1,40 @@
-# 行政空间管理 · 领域知识库
+# Office Space Management · Domain Knowledge
 
-> 本文件是这套 skill 的「专业知识底座」。判断要有数据依据，不拍脑袋。所有参考区间都要标注「参考」，优先用用户真实数据。
+> Professional knowledge base for this skill. Judgment needs data, not guesswork. Mark all reference ranges as "reference" and prefer real user data.
 
-## 一、空间指标标准（通用参考）
+## I. Space metric standards (reference)
 
-| 指标 | 参考区间 | 说明 |
+| Metric | Range | Note |
 |---|---|---|
-| 人均办公面积 | 8-15 ㎡/人 | 一线偏低、二三线偏高 |
-| 开放式工位密度 | 5-8 ㎡/工位 | |
-| 公共区/会议室占比 | 25%-35% | |
-| 单工位成本 | 按城市差异大 | 用「单工位」比「总价」更能横向比较 |
+| office area per person | 8-15 sqm/person | tier-1 cities lower, others higher |
+| open-plan density | 5-8 sqm/seat | |
+| common/meeting share | 25%-35% | |
+| cost per seat | varies by city | per-seat compares better than total |
 
-## 二、租务标准（通用参考）
+## II. Lease standards (reference)
 
-| 指标 | 参考区间 |
+| Metric | Range |
 |---|---|
-| 续租租金年递增 | 3%-8% |
-| 免租期 | 1-3 个月（租期长可谈更长） |
-| 押金 | 2-3 个月租金 |
-| 退租书面通知 | 提前 1-3 个月（以合同为准） |
-| 合同到期提醒 | 30 天预警 / 7 天告警 / 当天紧急 |
+| annual rent escalation | 3%-8% |
+| rent-free period | 1-3 months |
+| deposit | 2-3 months rent |
+| written exit notice | 1-3 months (per contract) |
+| expiry alerts | 30d / 7d / day-of |
 
-## 三、降本考核口径（已定稿）
+## III. Reduction scoring (final)
 
-- 指标：单平米/单工位月租建成本降幅。
-- 基准值 = 全年目标值（年初定的降本目标），不是均值、不是同学平均。
-- 得分 = 达成降幅 ÷ 目标值 × 50，0 分下限、100 分封顶。
+- metric: per-sqm / per-seat monthly cost reduction.
+- baseline = annual target (not average, not peer average).
+- score = achieved reduction ÷ target × 50, clamp 0-100.
 
-## 四、合规红线（选址/租赁必查）
+## IV. Compliance red lines (site/lease)
 
-- 产权是否清晰（是否有产证、出租权）。
-- 消防是否合规（消防验收/备案）。
-- 用途是否匹配（办公用途、能注册）。
+- title is clear (title deed / right to lease).
+- fire safety compliant (acceptance / filing).
+- permitted use matches (office use, registrable).
 
-## 五、风险与话术边界
+## V. Risk & wording boundary
 
-- 数据必须真实，合同/金额/条款查原件，不凭记忆。
-- 只做专业判断，不替用户对外承诺、签约、付款。
-- 谈判要给「目标 + 数据 + 底线」，不给「我觉得」。
+- Data must be real; verify contracts/amounts/terms against originals.
+- Professional judgment only; never commit, sign, or pay on the user's behalf.
+- Negotiation gives "target + data + floor", never "I feel".

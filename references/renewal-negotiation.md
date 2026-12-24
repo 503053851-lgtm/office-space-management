@@ -1,20 +1,20 @@
-# 案例：续租谈判实战（拿 3 个数把涨价压下去）
+# Case: renewal negotiation — use 3 numbers to push back a 15% increase
 
-## 背景
-房东要求续租涨价 15%，行政负责人只凭「我觉得贵」去谈，谈不动。
+## Context
+The landlord asks for a 15% increase; the admin only says "it feels expensive" and gets nowhere.
 
-## 用这个 skill 怎么解决
-1. 算清我方真实成本：`scripts/cost_calculator.py 成本.csv`，拿到当前单平米、单工位成本。
-2. 准备「3 个数」：
-   - 市场单价：同区域同品质写字楼挂牌价。
-   - 周边成交价：近期实际成交案例（比挂牌低 5-10%）。
-   - 我方历史成本：现在实际付的，以及续租后折算的单平米/单工位。
-3. 谈判口径：拿 3 个数证明「我方续租价已合理甚至偏高」，把涨幅从 15% 压到 5% 以内。
+## How this skill helps
+1. Compute real cost with `scripts/cost_calculator.py cost.csv`.
+2. Prepare the 3 numbers:
+   - market rate for comparable buildings
+   - recent transaction price (5-10% below asking)
+   - our historical cost + projected per-sqm/per-seat
+3. Negotiate: use the numbers to show "our renewal is already fair or high" and bring 15% under 5%.
 
-## 结果
-- 谈判从「嘴硬」变成「数据对数据」。
-- 涨幅压到 5%，年省数万。
+## Result
+- Negotiation goes from "opinion" to "data vs data".
+- Increase brought to 5%, saving tens of thousands a year.
 
-## 关键
-- 别只说「我觉得贵」，带数据。
-- 先定底线（涨幅上限 X%），让步有边界。
+## Key
+- Never just "feels expensive"; bring data.
+- Set the floor first (max increase X%) so concessions have a boundary.

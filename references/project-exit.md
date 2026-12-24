@@ -1,49 +1,47 @@
-# 项目（新场地）与退租 · AI 执行手册
+# Project (New Site) & Exit · AI Playbook
 
-## 用户会怎么说
-「选址」「看房」「搬迁」「装修」「入驻」「新项目」「租办公室」「退租」「换场地」……
+## What users say
+"site selection", "viewing", "relocation", "fit-out", "move-in", "new office", "exit", "change site"…
 
-## 项目阶段（七阶段）
+## Project stages (7)
 
-新场地项目按七个阶段走，每阶段都有台账、有责任人、可追溯：
+requirement intake → sourcing & viewing → work-order approval → budget approval → contract approval → fit-out → close
 
-需求承接 → 寻源踏勘 → 工单审批 → 预算审批 → 合同审批 → 项目装修 → 项目结束
-
-### 决策树：项目卡在哪个阶段
+### Decision tree: where is the project stuck
 
 ```
-需求承接：明确要什么（面积/工位/预算/时间），没定清别往下走
-寻源踏勘：看房、比价（面积/月租/单平米/单工位/合规），调 scripts/site_comparison.py
-工单审批：内部立项审批，别跳过
-预算审批：预算批了才动钱
-合同审批：合同条款过审（租期/递增/免租期/押金/违约/退租条件）
-项目装修：装修预算、进度、验收
-项目结束：交付运营
+requirement intake: define area/seats/budget/timeline before moving on
+sourcing & viewing: view and compare (area/rent/per-sqm/per-seat/compliance), run scripts/site_comparison.py
+work-order approval: internal approval, do not skip
+budget approval: budget approved before spending
+contract approval: term / escalation / rent-free / deposit / penalty / exit terms
+fit-out: budget, schedule, acceptance
+close: hand over to operations
 ```
 
-## 退租阶段（四阶段）
+## Exit stages (4)
 
-退租需求 → 退租方案 → 退款时间 → 退租结束
+exit request → exit plan → refund timing → exit close
 
-### 决策树：退租怎么走
+### Decision tree
 
 ```
-退租需求：为什么退、什么时候退，核对合同到期日 + 退租通知期
-退租方案：怎么退（退租日/恢复原状/设备归属/违约金核算）
-退款时间：押金/退款时间节点，水电物业结清
-退租结束：交房验收签字，押金状态改「退还抵扣」，台账销号
+exit request: why and when, check expiry + notice period
+exit plan: exit date / reinstatement / equipment / penalty calc
+refund timing: deposit/refund dates, settle utilities and property fees
+exit close: handover signed, deposit → refunded, ledger closed
 ```
 
-## 输出格式
-- 先给结论（项目当前卡在哪个阶段 / 退租要先办什么）。
-- 再给清单或比价表。
-- 结尾给下一步。
+## Output format
+- Lead with the conclusion (which stage / what to do first).
+- Then the checklist or comparison table.
+- End with the next step.
 
-## 常见坑（7 个）
-1. 项目只看租金单价，忽略单工位成本和合规（产权不清、消防不过）。
-2. 退租临时抱佛脚，押金和违约金被动。
-3. 审批流（工单/预算/合同）跳步，后期扯皮。
-4. 需求没定清就寻源，白看房。
-5. 合同审批漏看「恢复原状义务」「退租条件」。
-6. 退租通知期没留够（合同通常要提前 1-3 个月书面通知）。
-7. 项目结束/退租结束不销号，台账一直挂着。
+## Common pitfalls
+1. Only looking at rent, ignoring per-seat cost and compliance.
+2. Exit handled last-minute → passive on deposit/penalty.
+3. Skipping approval steps.
+4. Sourcing before requirements are clear.
+5. Missing reinstatement and exit terms in contract review.
+6. Insufficient notice period (usually 1-3 months written).
+7. Not closing the project/exit in the ledger.

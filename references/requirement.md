@@ -1,32 +1,32 @@
-# 需求提报 · AI 执行手册
+# Requirements · AI Playbook
 
-## 用户会怎么说
-「扩租」「搬迁」「装修」「新增空间」「办公室不够用」「提个需求」「审批」……
+## What users say
+"expansion", "relocation", "fit-out", "new space", "not enough office", "submit a request", "approval"…
 
-## 你要做（步骤）
-1. 确认需求类型：扩租 / 搬迁 / 装修 / 新增空间 / 合并空间。
-2. 收齐需求信息：空间、面积、工位数、原因、期望时间、提报人、审批人。
-3. 走审批流：提交 → 审批 → 实施，状态可查。
-4. 需求落地后关联到项目（转成项目七阶段）。
+## Steps
+1. Confirm the type: expansion / relocation / fit-out / new space / consolidation.
+2. Collect: space, area, seats, reason, target date, requester, approver.
+3. Approval flow: submit → approve → implement, status traceable.
+4. Link the requirement to a project (7 stages) once approved.
 
-## 决策树：需求怎么流转
+## Decision tree
 
 ```
-需求类型？
-├─ 扩租/新增空间 → 先算现有利用率，确认真的不够 → 立项 → 项目七阶段
-├─ 搬迁 → 选址比价 → 退租旧场地 + 项目新场地 两条线并行
-├─ 装修 → 装修预算/进度/验收 → 项目阶段
-└─ 合并空间 → 算合并后节省 → 退租释放空间
+Requirement type?
+├─ expansion/new space → check utilization first → approve → project stages
+├─ relocation → compare sites → exit old + project new in parallel
+├─ fit-out → budget/schedule/acceptance → project stage
+└─ consolidation → compute savings → exit to release space
 ```
 
-## 输出格式
-- 先给结论：「这个需求是 X 类型，关键信息是 Y，下一步走 Z 审批」。
-- 再给需求单（需求类型、空间、面积、原因、提报人、审批人、状态）。
-- 给一句下一步。
+## Output format
+- Lead: "type X, key info Y, next step is Z approval."
+- Then the request form.
+- Give one next step.
 
-## 常见坑（5 个）
-1. 需求没说清「为什么、要多大、什么时候要」，审批卡壳。
-2. 扩租前不查现有利用率，可能根本不用扩。
-3. 需求审批跳步，后面扯皮。
-4. 需求落地了不转项目，进度断档。
-5. 需求只提不跟，审批完没人管实施。
+## Common pitfalls
+1. Unclear why/how big/when → approval stalls.
+2. Expanding without checking current utilization.
+3. Skipping approval steps.
+4. Not converting to a project after approval.
+5. Filed but never followed up.

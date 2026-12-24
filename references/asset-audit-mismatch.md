@@ -1,19 +1,17 @@
-# 案例：年度资产盘点，账实不符怎么追
+# Case: annual asset audit with book-vs-actual mismatch
 
-## 背景
-年度盘点发现：办公桌椅账面 50 套，实盘 48 套（盘亏 2）；投影仪账面 5 台，实盘 6 台（盘盈 1）。
+## Context
+Desks: book 50, actual 48 (shortage 2). Projectors: book 5, actual 6 (surplus 1).
 
-## 用这个工具怎么解决
-1. 跑 `scripts/asset_audit.py 盘点表.csv`，自动标出盘盈/盘亏。
-2. 按决策树追根因：
-   - 盘亏 → 查领用未登记 / 丢失 / 报废未销账
-   - 盘盈 → 查漏登记（新采购/调拨进来没录）
-3. 补齐台账：领用、调拨、报废全部登记留痕。
+## How this skill helps
+1. Run `scripts/asset_audit.py assets.csv` to flag surplus/shortage.
+2. Trace root cause: shortage → unlogged issue / loss / disposal; surplus → unlogged purchase/transfer.
+3. Fix the ledger: log issue, transfer, disposal.
 
-## 结果
-- 盘亏 2 套：1 套领用未登记，1 套报废未销账，已补录。
-- 盘盈 1 台：新采购进来没录，已补登。
+## Result
+- Shortage 2: one unlogged issue, one disposal not written off — both fixed.
+- Surplus 1: new purchase not recorded — logged.
 
-## 关键
-- 盘点只记差异没用，要查根因，否则下次还差。
-- 资产全生命周期（采购→领用→调拨→盘点→报废）每步留痕，台账才不乱。
+## Key
+- Recording the diff is not enough; trace root cause.
+- Log every lifecycle step (purchase → issue → transfer → audit → disposal).

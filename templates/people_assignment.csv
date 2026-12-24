@@ -1,4 +1,4 @@
-﻿姓名,角色,负责Site
-张三,场地经理,北京总部大厦
-李四,行政主管,上海研发中心
-王强,场地经理,广州分公司,深圳办事处
+name,role,responsible_site
+Zhang San,site manager,Beijing HQ Tower
+Li Si,admin lead,Shanghai R&D Center
+Wang Qiang,site manager,"Guangzhou Branch,Shenzhen Office"

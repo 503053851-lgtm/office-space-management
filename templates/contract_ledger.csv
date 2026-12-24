@@ -1,2 +1,2 @@
-﻿空间编号,空间名称,Site名称,楼层,面积,工位数,月租金,单平米租金,单工位成本,租赁开始,租赁到期,合同编号,押金金额,押金状态,续租/退租意向
-示例-BJ-A101,总经理办公室,北京Site,12,45,1,13500,300,13500,2025-01-01,2026-09-15,HT-001,27000,使用中,续租
+space_id,space_name,site_name,floor,area,seats,monthly_rent,rent_per_sqm,cost_per_seat,lease_start,lease_expiry,contract_id,deposit_amount,deposit_status,renewal_intent
+BJ-A101,GM office,Beijing,12,45,1,13500,300,13500,2025-01-01,2026-09-15,HT-001,27000,held,renew

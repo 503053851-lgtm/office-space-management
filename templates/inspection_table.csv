@@ -1,3 +1,3 @@
-﻿巡检日期,空间名称,巡检项,巡检结果,问题描述,责任部门,整改责任人,整改期限,关联工单状态,复查日期,备注
-2026-12-01,示例-总部办公区,消防通道,发现问题,通道堆放杂物,行政部,张三,2026-12-07,已完成,2026-12-08,复查通过
-2026-12-01,示例-总部办公区,电气线路,严重隐患,配电箱线缆老化,行政部,李四,2026-12-15,处理中,,待更换
+inspection_date,space_name,inspection_item,result,issue,department,owner,due_date,work_order_status,review_date,note
+2026-12-01,HQ office,Fire exit,issue,blocked,Admin,Zhang San,2026-12-07,done,2026-12-08,reviewed
+2026-12-01,HQ office,Electrical,critical,aging wiring,Admin,Li Si,2026-12-15,in_progress,,pending replacement

@@ -1,4 +1,4 @@
-﻿资产名称,类别,账面数量,实盘数量,存放空间,使用人
-笔记本电脑,IT设备,20,20,总部办公区,行政部
-办公桌椅,家具,50,48,总部办公区,-
-投影仪,会议设备,5,6,大会议室,-
+asset_name,category,book_qty,actual_qty,location,user
+Laptop,IT equipment,20,20,HQ office,Admin
+Desk,Furniture,50,48,HQ office,-
+Projector,Meeting equipment,5,6,Main meeting room,-

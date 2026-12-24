@@ -1,36 +1,36 @@
-# 预算管理 · AI 执行手册
+# Budget Management · AI Playbook
 
-## 用户会怎么说
-「预算」「年度预算」「预算执行」「超支」「费用」「花超了」「控制成本」……
+## What users say
+"budget", "annual budget", "execution", "overrun", "expense", "overspent", "control cost"…
 
-## 你要做（步骤）
-1. 建年度预算：按 Site/空间 分配预算（租金 + 物业 + 水电 + 运营 + 装修）。
-2. 跟踪执行：实际花费 vs 预算，算执行率（优先调脚本 `python3 scripts/budget_execution.py 预算.csv`）。
-3. 超支预警：执行率 > 时间进度 时提示风险，找出超支项。
-4. 调整建议：哪些项可砍、哪些项是刚需。
+## Steps
+1. Build an annual budget by site/space (rent + property + utilities + operations + fit-out).
+2. Track execution: actual vs budget, prefer `python3 scripts/budget_execution.py budget.csv`.
+3. Overrun alert: execution > time progress → flag risk, locate the item.
+4. Recommend: what to cut, what is essential.
 
-## 决策树：预算超支怎么处理
+## Decision tree: overrun
 
 ```
-执行率 vs 时间进度？
-├─ 执行率 < 时间进度 → 正常，预算有富余
-├─ 执行率 ≈ 时间进度 → 正常，刚好
-├─ 执行率 > 时间进度（超支风险）→ 定位超支项
-│   ├─ 租金/物业（刚需）→ 续租谈判压价 / 退租释放
-│   ├─ 水电/能耗 → 节能 / 砍不必要
-│   └─ 装修/一次性 → 延后 / 分期
-└─ 严重超支 → 复盘预算口径，是否编制时低估
+Execution vs time progress?
+├─ execution < time → normal, headroom
+├─ execution ≈ time → normal
+├─ execution > time (overrun risk) → locate
+│   ├─ rent/property (essential) → renegotiate / exit
+│   ├─ utilities → save / cut
+│   └─ fit-out/one-off → defer / phase
+└─ severe overrun → review budget assumptions
 ```
 
-## 输出格式
-- 先给结论：「年度预算 N 元，已执行 X%，时间进度 Y%，超支/富余 Z 元」。
-- 再给预算执行表（Site、预算、实际、执行率、差异）。
-- 给一句风险提示或调整建议。
+## Output format
+- Lead: "budget N, executed X%, time progress Y%, over/under by Z."
+- Then the execution table.
+- Give a risk note or adjustment.
 
-## 常见坑（6 个）
-1. 预算只编总数，不拆到 Site/空间，超支找不到责任人。
-2. 只看实际花费，不看「执行率 vs 时间进度」，误判。
-3. 超支才看预算，平时不跟踪。
-4. 一次性费用（装修）和经常性费用（租金）混在一起，口径乱。
-5. 预算编制拍脑袋，没参考历史实际。
-6. 超支只砍「看得见的小钱」，不敢动租金大头。
+## Common pitfalls
+1. Total-only budget, no per-site split.
+2. Looking at spend without execution-vs-time.
+3. Only reviewing budget when overrun.
+4. Mixing one-off and recurring costs.
+5. Budgeting without historical actuals.
+6. Cutting small visible items, not the big rent.

@@ -1,19 +1,17 @@
-# 案例：工位利用率 60%，空置多怎么办
+# Case: 60% utilization, lots of vacancy
 
-## 背景
-一家公司 18 个空间、总工位 500 个，实际占用 300 个，整体利用率 60%，大量工位空置但租金照付。
+## Context
+A company has 18 spaces, 500 seats, 300 occupied — 60% utilization, paying rent on empty seats.
 
-## 用这个工具怎么解决
-1. 跑 `scripts/workstation_utilization.py`，算出每个空间的占用率、空置数、单工位成本。
-2. 定位「空置率 > 30%」的空间，优先处理。
-3. 决策树判断：
-   - 空置多 → 缩减面积 / 共享工位 / 退租释放固定成本
-   - 不够用的部门 → 先提密度（开放式 5-8㎡/工位），不够再扩租
+## How this skill helps
+1. Run `scripts/workstation_utilization.py` to see per-space occupancy, vacancy, and cost per seat.
+2. Target spaces with vacancy > 30% first.
+3. Decision tree: high vacancy → shrink/share/exit; shortage → densify (5-8 sqm/seat) then expand.
 
-## 结果
-- 退掉 2 个空置率超 40% 的空间，年省租金数十万。
-- 把固定工位改成部分共享，同面积多容纳 15% 人。
+## Result
+- Exited 2 spaces over 40% vacancy, saving hundreds of thousands a year.
+- Moved fixed desks to partial sharing, fitting 15% more people in the same area.
 
-## 关键
-- 别只看「总工位」，要看「每个空间的利用率」。
-- 空置率高是「白付租金」，比「租金贵」更好优化。
+## Key
+- Look at per-space utilization, not just total seats.
+- High vacancy is "rent paid for nothing" — easier to fix than high rent.

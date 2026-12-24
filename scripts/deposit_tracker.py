@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""押金链追踪：按状态汇总押金（缴纳/使用中/退租验收/退还抵扣）。
-用法: python3 deposit_tracker.py 台账.csv
-输入 CSV 表头: 空间编号,空间名称,押金金额,押金状态
+"""Deposit tracker: summarize deposits by status (paid / held / exit inspection / refunded).
+Usage: python3 deposit_tracker.py ledger.csv
+CSV headers (Chinese or English): space_id, space_name, deposit_amount, deposit_status
 """
 import csv, sys, os
+from _i18n import normalize, val
 
 
 def _open(path, **kwargs):
     import io
     if not os.path.exists(path):
-        print(f'文件不存在：{path}')
+        print(f'File not found: {path}')
         sys.exit(1)
     raw = open(path, 'rb').read()
     for enc in (kwargs.get('encoding', 'utf-8-sig'), 'gb18030', 'utf-8'):
@@ -18,32 +19,33 @@ def _open(path, **kwargs):
             return io.StringIO(raw.decode(enc))
         except UnicodeDecodeError:
             continue
-    print(f'无法识别文件编码：{path}')
+    print(f'Cannot decode file: {path}')
     sys.exit(1)
 
 def main():
     if len(sys.argv) < 2:
-        print('用法: python3 deposit_tracker.py 台账.csv'); sys.exit(1)
-    rows = list(csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig')))
-    states = {'缴纳': [], '使用中': [], '退租验收': [], '退还抵扣': []}
+        print('Usage: python3 deposit_tracker.py ledger.csv')
+        sys.exit(1)
+    rows = [normalize(r) for r in csv.DictReader(_open(sys.argv[1], encoding='utf-8-sig'))]
+    states = {'paid': [], 'held': [], 'exit_inspection': [], 'refunded': []}
+    labels = {'paid': 'Paid', 'held': 'Held', 'exit_inspection': 'Exit inspection', 'refunded': 'Refunded / offset'}
     total = 0
     for r in rows:
-        amt = float(r.get('押金金额') or 0)
-        st = r.get('押金状态','使用中') or '使用中'
-        states.setdefault(st, []).append((r['空间名称'], amt))
+        amt = float(r.get('deposit_amount') or 0)
+        st = val(r.get('deposit_status', 'held')) or 'held'
+        states.setdefault(st, []).append((r['space_name'], amt))
         total += amt
-    print(f"押金总额: {total:,.0f} 元\n")
-    order = ['缴纳','使用中','退租验收','退还抵扣']
+    print(f"Total deposits: {total:,.0f}\n")
+    order = ['paid', 'held', 'exit_inspection', 'refunded']
     for st in order:
         items = states.get(st, [])
         subtotal = sum(a for _, a in items)
-        print(f"【{st}】{len(items)} 笔, 小计 {subtotal:,.0f} 元")
+        print(f"[{labels[st]}] {len(items)} records, subtotal {subtotal:,.0f}")
         for name, amt in items:
-            print(f"  - {name}: {amt:,.0f} 元")
-    # 链式提醒
-    exit_check = states.get('退租验收', [])
+            print(f"  - {name}: {amt:,.0f}")
+    exit_check = states.get('exit_inspection', [])
     if exit_check:
-        print(f"\n⚠ 有 {len(exit_check)} 笔押金在退租验收阶段，需跟进退还/抵扣。")
+        print(f"\n! {len(exit_check)} deposit(s) in exit inspection; follow up on refund/offset.")
 
 if __name__ == '__main__':
     main()

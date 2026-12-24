@@ -1,48 +1,46 @@
-# 谈判 · AI 执行手册
+# Negotiation · AI Playbook
 
-## 用户会怎么说
-「谈判」「涨价」「谈价」「违约金」「房东要加租」「押金不退」……
+## What users say
+"negotiate", "rent increase", "pricing", "penalty", "landlord raising rent", "deposit not returned"…
 
-## 续租被涨价（拿 3 个数）
+## Renewal with a rent increase (prepare 3 numbers)
 
-### 决策树
+### Decision tree
 
 ```
-房东要涨多少？
-├─ ≤ 3%：市场正常范围，可直接接受或小幅还价
-├─ 3%-8%：看市场，拿 3 个数谈判压价
-└─ > 8%：明显偏高，必须拿数据硬谈，谈不拢考虑换场地
+How much is the increase?
+├─ ≤ 3%: normal, accept or push back slightly
+├─ 3-8%: check market, negotiate with 3 numbers
+└─ > 8%: clearly high, negotiate hard, or consider moving
 ```
 
-### 3 个数
-1. 市场单价：同区域同品质办公楼的租金水平
-2. 周边成交价：近期实际成交案例（比挂牌低 5-10%）
-3. 我方历史成本：现付租金 + 续租后折算的单平米/单工位
+### The 3 numbers
+1. Market rate: comparable buildings in the area.
+2. Recent transaction price: actual deals (often 5-10% below asking).
+3. Our historical cost: current rent + projected per-sqm/per-seat after renewal.
 
-谈判逻辑：房东要涨，拿这 3 个数证明「我的续租价是合理甚至偏高的」，把涨幅压下来。
+## Exit penalty (2 anchors)
 
-## 退租违约金（2 个锚点）
+1. Do not accept the landlord's first number.
+2. Verify contract terms: how penalty is defined, any cap, any breach on our side.
+3. Verify actual loss: vacancy period + reletting cost.
+4. Negotiate down using "contract terms + actual loss".
 
-1. 不要对方开口多少就给多少。
-2. 先核合同条款：违约金怎么约定、有没有上限、我有没有履约瑕疵。
-3. 再核实际损失：空置期、重新招租成本，是否真的等于他要的数。
-4. 拿「合同条款 + 实际损失」两个锚点谈，把违约金往下压。
+## Preparation checklist (required)
+- Data: 3 numbers / 2 anchors.
+- Targets: target increase ≤ X%, floor ≤ Y%.
+- Concessions: what each 1% buys (rent-free / term / payment), stop at the floor.
+- Opening line + one-line bottom line.
 
-## 谈判准备清单（必做）
-- 数据准备：3 个数 / 2 个锚点。
-- 目标：目标涨幅 ≤ X%、底线涨幅 ≤ Y%。
-- 让步边界：每让 1% 换什么（免租期/租期/付款方式），到底线就停。
-- 开场话术 + 一句话底线。
+## Output format
+- Lead with the goal ("bring the increase under X%").
+- Then the preparation list.
+- Give an opening line and a floor.
 
-## 输出格式
-- 先给谈判目标（「目标把涨幅压到 X% 以内」）。
-- 再给「3 个数」或「2 个锚点」的具体准备清单。
-- 给一句开场话术 + 一个让步底线。
-
-## 常见坑（6 个）
-1. 只谈「我觉得贵」，没有数据支撑。
-2. 违约金只看对方开口数，不核合同和实际损失。
-3. 谈判没有底线，让步没边界。
-4. 不准备市场/成交数据，被房东一句「现在都这价」唬住。
-5. 谈续租不看退租成本，忘了「退租也有成本」这张底牌。
-6. 情绪化谈价，把谈判变成对立，失去回旋余地。
+## Common pitfalls
+1. "It feels expensive" with no data.
+2. Accepting the penalty ask without checking contract + actual loss.
+3. No floor, no concession boundary.
+4. No market data → intimidated by "that's the market now".
+5. Ignoring exit cost as a lever.
+6. Emotional negotiation.

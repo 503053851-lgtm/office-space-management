@@ -1,4 +1,4 @@
-﻿空间名称,工位编号,工位类型,使用人,状态
-总部办公区,WS-001,固定,张三,占用
-总部办公区,WS-002,固定,李四,占用
-总部办公区,WS-003,共享,,空置
+space_name,workstation_id,workstation_type,user,status
+HQ office,WS-001,fixed,Zhang San,occupied
+HQ office,WS-002,fixed,Li Si,occupied
+HQ office,WS-003,shared,,vacant

@@ -13,7 +13,7 @@ examples_en:
 - "I manage 8 offices, which leases are expiring soon?"
 - "Is this 300sqm 80-seat site worth 45k monthly rent?"
 - "Help me audit fixed assets against the ledger."
-version: 1.1.0
+version: 1.2.0
 allowed-tools: Bash
 author: "miya 范敏"
 ---
@@ -32,19 +32,21 @@ author: "miya 范敏"
 - **避坑**：合同到期不漏、押金不丢、成本不误判、资产账实一致。
 - **专业口径**：固定数据口径 + 决策树，不是拍脑袋给建议。
 
-## 自动触发
+## 自动触发 / Triggers
 
-只要用户的话命中下面任意一类，就自动使用本技能，不需要用户明确说「用空间管理技能」：
+只要用户的话命中下面任意一类就自动使用本技能。Trigger this skill when the request matches any category below, in Chinese or English:
 
-- 空间/场地：办公室、场地、空间、工位、座位、会议室、面积、办公楼、写字楼
-- 合同/租务：合同、租赁、租约、续租、退租、押金、押金链、租金、房租、房费、物业费、违约金、到期、签约、签约方、出租方、业主、房东、退租通知、免租期
-- 巡检/安全：巡检、安全检查、隐患、整改、工单、报修、消防、责任人
-- 成本/效益：成本、费用、降本、省钱、单平米、单工位、划不划算、报表、导出
-- 选址/搬迁：选址、看房、搬迁、装修、入驻、搬家、验收、交付、审批、产证
-- 资产/预算/人员/需求：资产、盘点、盘盈亏、预算、超支、执行率、负责人、楼长、扩租、需求
-- 谈判：谈判、涨价、谈价、砍价
-- 工位指标：利用率、使用率、空置率
-- 全局：总览、看板、KPI、健康度
+- 空间/场地 Space & site：办公室/office、场地/空间 site/space、工位/座位 workstation/seat、会议室/meeting room、面积/area、办公楼/写字楼/office building
+- 合同/租务 Lease & rent：合同/contract、租赁/租约/lease、续租/renewal、退租/exit·termination、押金/deposit、租金/房租/rent、物业费/service charge、违约金/penalty、到期/expiry、签约/signing、出租方·业主/landlord、房东/owner、免租期/rent-free period
+- 巡检/安全 Inspection & safety：巡检/inspection、安全检查/safety check、隐患/hazard、整改/rectification、工单/work order、报修/maintenance request、消防/fire safety、责任人/owner
+- 成本/效益 Cost & efficiency：成本/cost、费用/expense、降本/省钱/cost reduction、单平米/cost per sqm、单工位/cost per seat、划不划算/value for money、报表/report、导出/export
+- 选址/搬迁 Site selection & move：选址/site selection、看房/viewing、搬迁·搬家/relocation、装修/fit-out、入驻/move-in、验收/acceptance、交付/handover、审批/approval、产证/title deed
+- 资产/预算/人员/需求 Asset·budget·people·requirement：资产/asset、盘点/audit·stocktake、盘盈亏/surplus·shortage、预算/budget、超支/overrun、执行率/execution rate、负责人/owner、扩租/expansion、需求/requirement
+- 谈判 Negotiation：谈判/negotiate、涨价·谈价/rent increase、砍价/haggle
+- 工位指标 Workstation metrics：利用率/utilization、使用率/usage、空置率/vacancy
+- 全局 Global：总览/overview、看板/dashboard、KPI、健康度/health score
+
+> CSV 表头中英文都接受：`area`/`面积`、`seats`/`工位数`、`monthly_rent`/`月租金` 等可互换。CSV headers accept both English and Chinese field names.
 
 ## 核心工作流（一条连续链路，别在中间断）
 
@@ -74,21 +76,21 @@ author: "miya 范敏"
 5. 转译：把脚本输出「已过期 2 条、7 天内 1 条」转成大白话——「你有 3 个办公室合同要处理，最急的是 XX，还有 3 天到期，建议今天启动续租谈判」。
 
 
-## 管理功能板块（11 个）
+## 管理功能板块（11 个 / 11 modules）
 
-| 板块 | 触发词 | 一句话管理功能 |
+| 板块 Module | 触发词 | 功能 What it does |
 |---|---|---|
-| 合同台账 | 合同/到期/押金/续租/退租 | 管合同、到期提醒、押金链 |
-| 成本降本 | 成本/划算/降本/单平米/单工位 | 算单平米/单工位成本、降本 |
-| 巡检工单 | 巡检/隐患/整改/工单/报修 | 巡检、隐患、整改销号 |
-| 项目退租 | 选址/装修/入驻/退租/新项目 | 新场地七阶段、退租四阶段 |
-| 谈判 | 谈判/涨价/谈价/违约金 | 续租谈价、退租违约金 |
-| 工位管理 | 工位/座位/利用率/空置 | 工位分配、利用率、空置 |
-| 资产盘点 | 资产/盘点/账实/领用/报废 | 资产台账、盘点对账 |
-| 需求提报 | 扩租/搬迁/装修/新增空间 | 需求申报、审批流转 |
-| 预算管理 | 预算/执行率/超支/费用 | 预算编制、执行跟踪、超支预警 |
-| 人员管理 | 负责人/楼长/谁负责 | 空间负责人、责任对应 |
-| 驾驶舱 | 总览/看板/KPI/健康度 | 全局指标、健康度、待办 |
+| 合同台账 Lease & expiry | 合同/到期/押金/续租/退租 | 管合同、到期提醒、押金链 · ledger, expiry alerts, deposit chain |
+| 成本降本 Cost & reduction | 成本/划算/降本/单平米/单工位 | 单平米/单工位成本、降本 · per-sqm / per-seat cost, reduction |
+| 巡检工单 Inspection & work orders | 巡检/隐患/整改/工单/报修 | 巡检、隐患、整改销号 · inspections, hazards, closure |
+| 项目退租 Project & exit | 选址/装修/入驻/退租/新项目 | 新场地七阶段、退租四阶段 · onboarding + exit |
+| 谈判 Negotiation | 谈判/涨价/谈价/违约金 | 续租谈价、退租违约金 · renewal pricing, exit penalties |
+| 工位管理 Workstations | 工位/座位/利用率/空置 | 工位分配、利用率、空置 · allocation, utilization, vacancy |
+| 资产盘点 Asset audit | 资产/盘点/账实/领用/报废 | 资产台账、盘点对账 · ledger, book-vs-actual |
+| 需求提报 Requirements | 扩租/搬迁/装修/新增空间 | 需求申报、审批流转 · requests + approvals |
+| 预算管理 Budget | 预算/执行率/超支/费用 | 预算、执行率、超支预警 · budget, execution, overrun alerts |
+| 人员管理 People | 负责人/楼长/谁负责 | 空间负责人、责任对应 · site owners, accountability |
+| 驾驶舱 Dashboard | 总览/看板/KPI/健康度 | 全局指标、健康度、待办 · global KPIs, health, to-dos |
 
 每个板块的详细执行手册（含决策树、常见坑）在 `references/`。
 
@@ -103,17 +105,17 @@ author: "miya 范敏"
 
 | 脚本 | 作用 | 调用命令 |
 |---|---|---|
-| `scripts/cost_calculator.py` | 单平米/单工位成本、同比降幅、降本得分 | `python3 scripts/cost_calculator.py 成本.csv --target 目标值%` |
-| `scripts/lease_scanner.py` | 30/7 天/当天/已过期四档 | `python3 scripts/lease_scanner.py 台账.csv --today YYYY-MM-DD` |
-| `scripts/deposit_tracker.py` | 押金链四态汇总 | `python3 scripts/deposit_tracker.py 台账.csv` |
-| `scripts/site_comparison.py` | 多候选比价，点单工位陷阱 | `python3 scripts/site_comparison.py 比价.csv` |
-| `scripts/inspection_report.py` | 巡检结果 + 未闭环催办 | `python3 scripts/inspection_report.py 巡检.csv` |
-| `scripts/workstation_utilization.py` | 占用率/空置率/单工位成本 | `python3 scripts/workstation_utilization.py 工位.csv` |
-| `scripts/asset_audit.py` | 账面 vs 实盘，标盘盈/盘亏 | `python3 scripts/asset_audit.py 盘点表.csv` |
-| `scripts/requirement_summary.py` | 按类型/状态汇总需求 | `python3 scripts/requirement_summary.py 需求.csv` |
-| `scripts/budget_execution.py` | 执行率 vs 时间进度，标超支 | `python3 scripts/budget_execution.py 预算.csv --month 已过月数` |
-| `scripts/people_site.py` | 查 Site 是否有负责人 | `python3 scripts/people_site.py 人员.csv 空间.csv` |
-| `scripts/dashboard_kpi.py` | 全局 KPI + 健康度 + 待办 | `python3 scripts/dashboard_kpi.py 台账.csv` |
+| `scripts/cost_calculator.py` | per-sqm / per-seat cost, YoY, reduction score | `python3 scripts/cost_calculator.py cost.csv --target 10` |
+| `scripts/lease_scanner.py` | expired / due today / 7d / 30d | `python3 scripts/lease_scanner.py ledger.csv --today YYYY-MM-DD` |
+| `scripts/deposit_tracker.py` | deposit chain by status | `python3 scripts/deposit_tracker.py ledger.csv` |
+| `scripts/site_comparison.py` | compare candidates, flag per-seat trap | `python3 scripts/site_comparison.py candidates.csv` |
+| `scripts/inspection_report.py` | inspection results + open items | `python3 scripts/inspection_report.py inspection.csv` |
+| `scripts/workstation_utilization.py` | utilization / vacancy / cost per seat | `python3 scripts/workstation_utilization.py workstations.csv` |
+| `scripts/asset_audit.py` | book vs actual, surplus/shortage | `python3 scripts/asset_audit.py assets.csv` |
+| `scripts/requirement_summary.py` | group requests by type/status | `python3 scripts/requirement_summary.py requests.csv` |
+| `scripts/budget_execution.py` | execution vs time, overrun risk | `python3 scripts/budget_execution.py budget.csv --month 8` |
+| `scripts/people_site.py` | check every site has an owner | `python3 scripts/people_site.py people.csv sites.csv` |
+| `scripts/dashboard_kpi.py` | global KPIs + health + to-dos | `python3 scripts/dashboard_kpi.py ledger.csv` |
 
 脚本输入输出格式见各自文件顶部 docstring；改完脚本后跑 `python3 scripts/self_test.py` 自检。
 

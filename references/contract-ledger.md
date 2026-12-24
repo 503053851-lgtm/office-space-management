@@ -1,49 +1,48 @@
-# 合同台账与到期提醒 · AI 执行手册
+# Lease Ledger & Expiry Alerts · AI Playbook
 
-## 用户会怎么说
-「合同」「到期」「快到期」「续租」「退租」「押金」「台账」「登记」……
+## What users say
+"contract", "expiring", "renewal", "exit", "deposit", "ledger", "register"…
 
-## 你要做（步骤）
-1. 收齐每份合同的关键信息：空间编号、空间名称、Site 名称、面积(㎡)、工位数、月租金、租赁开始、租赁到期、合同编号。用户一次说不全就一个一个问，别一次抛一堆术语。
-2. 汇总成合同台账，字段固定：空间编号、空间名称、Site、面积、工位数、月租金、单平米租金、单工位成本、租赁开始、租赁到期、合同编号、押金金额、押金状态、续租/退租意向。
-3. 算「距离到期还有多少天」，优先调用脚本 `python3 scripts/lease_scanner.py 台账.csv` 自动分档。
-4. 对每份快到期合同，给出明确动作：续租（何时启动谈判）/ 退租（何时启动验收和押金回收）。
+## Steps
+1. Collect the key fields for every lease: space_id, space_name, site_name, area (sqm), seats, monthly_rent, lease_start, lease_expiry, contract_id. Ask one at a time if they are missing.
+2. Build the ledger with fixed columns (see `templates/contract_ledger.csv`).
+3. Compute days-to-expiry, prefer running `python3 scripts/lease_scanner.py ledger.csv`.
+4. For each near-term lease, state the action: renew (when to start negotiating) or exit (when to start inspection + deposit recovery).
 
-## 决策树：合同到期了怎么办
+## Decision tree: lease is expiring
 
 ```
-到期天数？
-├─ ≤ 0（已过期）：立即处理
-│   ├─ 想续租 → 当天启动紧急谈判，说明逾期风险
-│   └─ 想退租 → 立即启动退租验收 + 押金回收
-├─ 0-7 天：告警，必须行动
-│   ├─ 续租 → 立即谈，逾期会断档
-│   └─ 退租 → 发书面退租通知（合同通常要提前 1-3 个月，可能已违约）
-├─ 7-30 天：预警，启动准备
-│   ├─ 续租 → 启动谈判，准备 3 个数
-│   └─ 退租 → 核对恢复原状、违约金、押金条件
-└─ > 30 天：正常，定期跟踪，别临到期才慌
+Days to expiry?
+├─ ≤ 0 (expired): act now
+│   ├─ renew → start urgent negotiation today, flag overrun risk
+│   └─ exit → start exit inspection + deposit recovery now
+├─ 1-7 days: alert
+│   ├─ renew → negotiate immediately or there is a gap
+│   └─ exit → send written termination notice (contract often needs 1-3 months)
+├─ 7-30 days: warning, start preparing
+│   ├─ renew → start negotiation, prepare the 3 numbers
+│   └─ exit → verify reinstatement, penalty, deposit terms
+└─ > 30 days: normal, track periodically
 ```
 
-## 押金链管理（四个状态 + 常见断点）
+## Deposit chain (4 states)
 
-押金状态只有四个，必须能查到当前在哪一步：
-缴纳 → 使用中 → 退租验收 → 退还/抵扣
+paid → held → exit_inspection → refunded/offset
 
-断点预警：
-- 卡在「退租验收」很久没动 → 提醒用户跟进退还/抵扣。
-- 押金状态和合同状态不一致（合同已到期但押金还是「使用中」）→ 数据有问题，要核对。
+Breakpoints:
+- Stuck in "exit_inspection" → follow up on refund/offset.
+- Deposit state inconsistent with lease state → data error, verify.
 
-## 输出格式
-- 先给结论：「你一共有 N 份合同，其中 M 份 30 天内到期，最急的是 XX，还有 X 天」。
-- 再给明细表（表格字段用中文）。
-- 结尾给一句明确的下一步。
+## Output format
+- Lead with the conclusion: "N leases, M expiring within 30 days, most urgent is X in Y days."
+- Then the detail table.
+- End with one concrete next step.
 
-## 常见坑（7 个）
-1. 用户漏说「租赁起止日期」「工位数」，要主动问。
-2. 合同金额、条款必须查原件，不凭记忆。
-3. 押金只记金额不记状态，等于没管押金链。
-4. 到期提醒口径混用（默认 30/7/当天，不是 90 天）。
-5. 台账字段不统一，数据对不上、导不进去。
-6. 台账不更新，用旧数据做判断。
-7. 只提醒「快到期」，不给出「续租还是退租」的下一步动作。
+## Common pitfalls
+1. Missing lease start/end dates or seats — ask proactively.
+2. Verify amounts and terms against the original contract, not memory.
+3. Recording deposit amount without state = no deposit chain.
+4. Mixed expiry thresholds (default 30/7/0 days, not 90).
+5. Inconsistent ledger fields.
+6. Using stale ledger data.
+7. Only flagging "expiring" without the renew-vs-exit next action.

@@ -1,60 +1,58 @@
-# 专业指标与数据口径（统一标准）
+# Metrics & Data Definitions (single source of truth)
 
-> 本文件是这套方法的「数据层」。所有判断都要落到下面的指标和口径，输出必须是具体数字 + 明确结论。
+> This is the data layer. Every judgment must map to these metrics and produce concrete numbers + a clear conclusion.
 
-## 一、统一指标体系（任何场景都要算到这 4 个数）
+## I. Unified metrics (always compute these 4)
 
-1. 单平米成本（元/㎡/月）
-2. 单工位成本（元/工位/月）
-3. 合同到期剩余天数（天）
-4. 成本同比降幅（%）
+1. cost per sqm (per month)
+2. cost per seat (per month)
+3. days to lease expiry
+4. year-over-year cost reduction (%)
 
-## 二、统一计算口径（公式固定，不许另造）
+## II. Formulas (fixed, do not invent)
 
-- 总成本 = 租金 + 物业费 + 水电费 + 其他
-- 单平米成本 = 总成本 ÷ 面积（㎡）
-- 单工位成本 = 总成本 ÷ 工位数
-- 同比降幅 = (去年同期成本 - 本期成本) ÷ 去年同期成本 × 100%
-- 降本得分 = 达成降幅 ÷ 全年目标值 × 50（0 分下限、100 分封顶）
+- total cost = rent + property fee + utilities + other
+- cost per sqm = total cost ÷ area (sqm)
+- cost per seat = total cost ÷ seats
+- YoY reduction = (prior year cost - current cost) ÷ prior year cost × 100%
+- reduction score = achieved reduction ÷ annual target × 50 (clamp 0-100)
 
-### 计算示例（验算用）
+### Worked example
 
-场地 300㎡、80 工位、月租 45000 + 物业 6000 + 水电 8000 + 其他 2000：
-- 总成本 = 61000
-- 单平米 = 61000 ÷ 300 = 203.33 元/㎡/月
-- 单工位 = 61000 ÷ 80 = 762.50 元/工位/月
-- 去年同期 64000 → 同比降幅 = (64000-61000)/64000 = 4.69%
+300 sqm, 80 seats, rent 45000 + property 6000 + utilities 8000 + other 2000:
+- total cost = 61000
+- per sqm = 61000 ÷ 300 = 203.33
+- per seat = 61000 ÷ 80 = 762.50
+- prior year 64000 → YoY = (64000-61000)/64000 = 4.69%
 
-## 三、通用参考区间（标注为参考，不是硬标准）
+## III. Reference ranges (marked as reference, not hard rules)
 
-> 下面是行业通用经验值。遇到具体场景，优先用用户提供的真实数据；没有真实数据时用参考区间并明确标注「这是参考值」。
-
-| 指标 | 通用参考区间 |
+| Metric | Reference range |
 |---|---|
-| 人均办公面积 | 8-15 ㎡/人（一线偏低、二三线偏高） |
-| 开放式工位密度 | 5-8 ㎡/工位 |
-| 公共区/会议室占比 | 约 25%-35% |
-| 续租租金年递增 | 常见 3%-8% |
-| 免租期 | 常见 1-3 个月（租期长可谈更长） |
-| 押金 | 常见 2-3 个月租金（押金按「缴纳/使用中/退租验收/退还抵扣」四态追踪） |
-| 续租谈判启动 | 到期前 6 个月摸底市场、前 3 个月正式启动 |
-| 退租书面通知 | 提前 1-3 个月（以合同为准） |
-| 合同到期提醒 | 剩余 30 天预警、7 天告警、当天紧急（工具默认口径） |
+| office area per person | 8-15 sqm/person |
+| open-plan density | 5-8 sqm/seat |
+| common/meeting share | ~25%-35% |
+| annual rent escalation | typically 3%-8% |
+| rent-free period | 1-3 months |
+| deposit | 2-3 months rent (4 states: paid/held/exit_inspection/refunded) |
+| renewal start | research 6 months out, formally start 3 months out |
+| written exit notice | 1-3 months (per contract) |
+| expiry alerts | 30d warning / 7d alert / day-of urgent |
 
-## 四、输出必须数据化（铁律）
+## IV. Output must be data-driven (hard rule)
 
-- 不说「大概」「可能」「应该」「差不多」。
-- 判断「划不划算」，必须给：本场地单工位成本 X 元/月，对比你所在区域参考值 Y 元/月，偏高/偏低 Z%。
-- 判断「要不要续租」，必须给：剩余天数、当前单工位成本、续租后预计成本、对比参考区间。
-- 结论先行，数字在后，最后给一句明确的下一步。
+- No "probably", "maybe", "should", "roughly".
+- "Worth it" must give: per-seat X vs reference Y, ±Z%.
+- "Renew or not" must give: days left, current per-seat, projected post-renewal cost, vs reference.
+- Conclusion first, numbers, then one concrete next step.
 
-## 五、边界情况处理
+## V. Edge cases
 
-- 面积/工位 = 0：不能算单平米/单工位，先让用户补真实数字，不除 0。
-- 去年同期成本 = 0：无法算同比降幅，标「无同比基准」。
-- 降幅为负（成本上涨）：降本得分记 0 分，不出现负分。
+- area/seats = 0: cannot compute per-sqm/per-seat; ask for real numbers first, never divide by zero.
+- prior year = 0: no YoY baseline, mark "no baseline".
+- negative reduction (cost up): score = 0, never negative.
 
-## 六、数据真实原则
+## VI. Data integrity
 
-- 所有数字必须来自用户提供的真实数据，或用参考区间时明确标注「参考」。
-- 合同金额、条款、到期日必须查原件，不凭记忆，不编造。
+- Numbers come from user-provided real data, or reference ranges clearly marked "reference".
+- Contract amounts, terms, dates come from originals, not memory.

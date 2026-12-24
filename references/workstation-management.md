@@ -1,35 +1,35 @@
-# 工位管理 · AI 执行手册
+# Workstation Management · AI Playbook
 
-## 用户会怎么说
-「工位」「座位」「谁坐哪」「工位不够用」「利用率」「空置」「共享工位」「单工位成本」……
+## What users say
+"workstation", "seat", "who sits where", "not enough seats", "utilization", "vacancy", "shared desk", "cost per seat"…
 
-## 你要做（步骤）
-1. 收齐工位数据：每个空间有几个工位、类型（固定/共享/会议/临时）、谁在用、空置多少。
-2. 算关键指标（优先调脚本 `python3 scripts/workstation_utilization.py 工位.csv`）：
-   - 占用率 = 已占用工位 ÷ 总工位数
-   - 空置率 = 1 - 占用率
-   - 单工位成本 = 空间总成本 ÷ 总工位数
-3. 给工位优化建议：空置多就缩减面积/共享化，不够用就扩租/提密度。
+## Steps
+1. Collect workstation data: seats per space, type (fixed/shared/meeting/temp), who uses them, how many vacant.
+2. Compute key metrics, prefer `python3 scripts/workstation_utilization.py workstations.csv`:
+   - utilization = occupied ÷ total seats
+   - vacancy = 1 - utilization
+   - cost per seat = total cost ÷ total seats
+3. Suggest optimization: high vacancy → shrink/share/exit; shortage → densify then expand.
 
-## 决策树：工位问题怎么处理
+## Decision tree
 
 ```
-工位现状？
-├─ 空置率高（>30%）→ 缩减面积 / 共享工位 / 退租，省固定成本
-├─ 不够用 → 提升密度（开放式 5-8㎡/工位参考）→ 不够再扩租
-├─ 分配混乱（谁坐哪不清楚）→ 建工位分配表，固定工位+共享工位分开管
-└─ 单工位成本高 → 查空间总成本 + 工位数，降本或提密度
+Workstation situation?
+├─ high vacancy (>30%) → shrink / share / exit
+├─ shortage → densify (open plan 5-8 sqm/seat) → then expand
+├─ messy assignment → build allocation table, separate fixed and shared
+└─ high cost per seat → check total cost + seats, reduce or densify
 ```
 
-## 输出格式
-- 先给结论：「总工位 N 个，占用率 X%，空置 Y 个，单工位成本 Z 元/月」。
-- 再给工位分配表（字段：空间、工位编号、类型、使用人、状态）。
-- 给一句优化建议。
+## Output format
+- Lead with the conclusion: "N seats, X% utilization, Y vacant, Z cost per seat/month."
+- Then the allocation table (space, workstation_id, type, user, status).
+- Give one optimization suggestion.
 
-## 常见坑（6 个）
-1. 只记「工位总数」，不记「谁在用/空置多少」，利用率算不出来。
-2. 固定工位和共享工位混在一起管，分配混乱。
-3. 单工位成本用「总租金」算，漏了物业水电。
-4. 空置率高不处理，白付租金。
-5. 工位不够只想着扩租，不先提密度。
-6. 工位数据不更新，搬了人台账还写着旧名字。
+## Common pitfalls
+1. Only tracking total seats, not who uses them / vacancy.
+2. Mixing fixed and shared desks.
+3. Cost per seat from rent only, missing property/utilities.
+4. High vacancy ignored.
+5. Expanding before densifying.
+6. Stale allocation data.
