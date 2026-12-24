@@ -14,6 +14,6 @@ A regional admin runs 8 sites / 18 spaces with expiry dates, deposits, and rent 
 - Renewal starts with the "3 numbers" instead of reacting late.
 
 ## Data definitions
-- cost per sqm = total cost ÷ area; cost per seat = total cost ÷ seats.
+- cost per sqm = total cost / area; cost per seat = total cost / seats.
 - alerts: 30d warning / 7d alert / day-of urgent.
 - deposit states: paid → held → exit_inspection → refunded.

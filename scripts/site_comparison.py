@@ -35,7 +35,7 @@ def main():
         data.append({
             'name': r['candidate_name'], 'area': area, 'cap': cap, 'total': total,
             'per_sqm': total / area if area else 0, 'per_seat': total / cap if cap else 0,
-            'loc': int((r.get('location_score') or '0')), 'ok': val(r.get('compliant') or 'no') == 'yes',
+            'loc': int(float(r.get('location_score') or 0)), 'ok': val(r.get('compliant') or 'no') == 'yes',
         })
     data.sort(key=lambda x: x['per_seat'])
     print(f"{'Candidate':<16}{'Area':>7}{'Seats':>7}{'Total':>11}{'Per sqm':>10}{'Per seat':>10}{'Score':>6}{'OK':>4}")
@@ -46,10 +46,10 @@ def main():
     lowest_total = min(data, key=lambda x: x['total'])
     lowest_seat = data[0]
     if lowest_total['name'] != lowest_seat['name']:
-        print(f"  ! Lowest total is '{lowest_total['name']}' but lowest per-seat is '{lowest_seat['name']}' — total does not equal value; check per-seat.")
+        print(f"  ! Lowest total is '{lowest_total['name']}' but lowest per-seat is '{lowest_seat['name']}' - total does not equal value; check per-seat.")
     bad = [d['name'] for d in data if not d['ok']]
     if bad:
-        print(f"  ! Non-compliant candidates: {', '.join(bad)} — exclude first.")
+        print(f"  ! Non-compliant candidates: {', '.join(bad)} - exclude first.")
 
 if __name__ == '__main__':
     main()

@@ -25,7 +25,7 @@
 
 - metric: per-sqm / per-seat monthly cost reduction.
 - baseline = annual target (not average, not peer average).
-- score = achieved reduction ÷ target × 50, clamp 0-100.
+- score = achieved reduction / target x 50, clamp 0-100.
 
 ## IV. Compliance red lines (site/lease)
 

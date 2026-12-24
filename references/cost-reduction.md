@@ -5,14 +5,14 @@
 
 ## Steps
 1. Compute per-sqm and per-seat cost first, not just total rent. Prefer `python3 scripts/cost_calculator.py cost.csv`.
-   - cost per sqm = total cost ÷ area
-   - cost per seat = total cost ÷ seats
+   - cost per sqm = total cost / area
+   - cost per seat = total cost / seats
 2. Total cost must include: rent + property fee + utilities + other (can break down further).
 3. "Worth it" judgment: build a comparison table with `python3 scripts/site_comparison.py candidates.csv`, flag the low-total-but-high-per-seat trap.
 4. Reduction scoring:
    - metric: per-sqm / per-seat monthly cost reduction.
    - baseline = annual target (set at the start of the year).
-   - score = achieved reduction ÷ target × 50, clamped 0-100.
+   - score = achieved reduction / target x 50, clamped 0-100.
    - do not use peer average as the denominator (causes target drift).
 
 ## Decision tree: locate the cost driver

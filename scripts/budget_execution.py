@@ -37,7 +37,7 @@ def main():
         b = float(r['annual_budget'] or 0); s = float(r['spent'] or 0)
         rate = s / b * 100 if b else 0
         if b == 0:
-            print(f"{r['site_name']:<16}{'0':>13}{s:>13,.0f}{'—':>11}  budget is 0")
+            print(f"{r['site_name']:<16}{'0':>13}{s:>13,.0f}{'-':>11}  budget is 0")
             continue
         if rate > time_progress + 10:
             verdict = '!overrun risk'

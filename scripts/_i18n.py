@@ -79,6 +79,9 @@ VALUE_ALIASES = {
     '退还抵扣': 'refunded',
     '待审批': 'pending_approval',
     '审批中': 'in_review',
+    '已取消': 'cancelled',
+    '已批准': 'approved',
+    '已通过': 'approved',
 }
 
 

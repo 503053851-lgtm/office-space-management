@@ -12,17 +12,17 @@
 ## II. Formulas (fixed, do not invent)
 
 - total cost = rent + property fee + utilities + other
-- cost per sqm = total cost ÷ area (sqm)
-- cost per seat = total cost ÷ seats
-- YoY reduction = (prior year cost - current cost) ÷ prior year cost × 100%
-- reduction score = achieved reduction ÷ annual target × 50 (clamp 0-100)
+- cost per sqm = total cost / area (sqm)
+- cost per seat = total cost / seats
+- YoY reduction = (prior year cost - current cost) / prior year cost x 100%
+- reduction score = achieved reduction / annual target x 50 (clamp 0-100)
 
 ### Worked example
 
 300 sqm, 80 seats, rent 45000 + property 6000 + utilities 8000 + other 2000:
 - total cost = 61000
-- per sqm = 61000 ÷ 300 = 203.33
-- per seat = 61000 ÷ 80 = 762.50
+- per sqm = 61000 / 300 = 203.33
+- per seat = 61000 / 80 = 762.50
 - prior year 64000 → YoY = (64000-61000)/64000 = 4.69%
 
 ## III. Reference ranges (marked as reference, not hard rules)

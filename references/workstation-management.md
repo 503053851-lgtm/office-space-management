@@ -6,9 +6,9 @@
 ## Steps
 1. Collect workstation data: seats per space, type (fixed/shared/meeting/temp), who uses them, how many vacant.
 2. Compute key metrics, prefer `python3 scripts/workstation_utilization.py workstations.csv`:
-   - utilization = occupied ÷ total seats
+   - utilization = occupied / total seats
    - vacancy = 1 - utilization
-   - cost per seat = total cost ÷ total seats
+   - cost per seat = total cost / total seats
 3. Suggest optimization: high vacancy → shrink/share/exit; shortage → densify then expand.
 
 ## Decision tree

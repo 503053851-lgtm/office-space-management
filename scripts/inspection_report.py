@@ -31,9 +31,11 @@ def main():
     issue = [r for r in rows if val(r['result']) == 'issue']
     critical = [r for r in rows if val(r['result']) == 'critical']
     open_items = [r for r in rows if val(r['work_order_status']) in ('pending', 'in_progress') and val(r['result']) != 'critical']
+    critical_open = [r for r in critical if val(r['work_order_status']) != 'done']
     done = [r for r in rows if val(r['work_order_status']) == 'done']
-    print(f"This inspection: {len(rows)} items — normal {len(normal)}, issue {len(issue)}, critical {len(critical)}")
-    print(f"Closure: {len(done)} closed, {len(open_items)} open\n")
+    open_count = len(open_items) + len(critical_open)
+    print(f"This inspection: {len(rows)} items - normal {len(normal)}, issue {len(issue)}, critical {len(critical)}")
+    print(f"Closure: {len(done)} closed, {open_count} open\n")
     if critical:
         print("[Critical] (highest priority)")
         for r in critical:
@@ -42,8 +44,8 @@ def main():
         print("[Open items] (needs follow-up)")
         for r in open_items:
             print(f"  - {r['space_name']} / {r['inspection_item']}: {r['issue']} | owner {r['owner']} | due {r['due_date']}")
-    else:
-        print("✓ All issues closed.")
+    if not open_items and not critical_open:
+        print("All issues closed.")
 
 if __name__ == '__main__':
     main()
