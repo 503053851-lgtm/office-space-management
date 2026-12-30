@@ -1,6 +1,8 @@
 # office-space-management
 
-行政办公空间管理工具（Agent Skill） · Office Space Management Agent Skill
+[![skills.sh](https://skills.sh/b/503053851-lgtm/office-space-management)](https://skills.sh/503053851-lgtm/office-space-management)
+
+**Office space management for AI agents.** Track lease expiries, control cost per seat, audit assets, and manage workstations — by describing the problem in plain language. No spreadsheets, no scripts to run. **Bilingual (English / Chinese).**
 
 [English](#english) · [中文](#中文)
 
@@ -10,11 +12,11 @@
 
 **Turn manual, Excel-driven office space management into: describe it in plain words, and the AI computes, scans, tracks, and manages it for you.**
 
-Built for **non-technical admin staff**. Hand this folder to your AI tool and ask in plain language, for example: "I manage 8 offices, which leases are expiring soon?"
+Built for **non-technical admin, facility, and workplace operations staff**. You don't fill in forms or run scripts — you say what you need, the skill runs 11 small Python scripts, and you get a conclusion plus the next action.
 
 **Bilingual**: trigger words, CSV headers, and status values all work in both English and Chinese.
 
-### What it manages (11 modules)
+### What it handles (11 modules)
 
 | Module | What it does |
 |---|---|
@@ -30,6 +32,23 @@ Built for **non-technical admin staff**. Hand this folder to your AI tool and as
 | People | Site owners and accountability |
 | Dashboard | Global KPIs, health, pending actions |
 
+### What it actually does
+
+You say:
+
+> "I manage 8 offices, which leases are expiring soon?"
+
+It collects your ledger, runs `lease_scanner.py`, and answers:
+
+> "3 leases need attention. Most urgent: GM office expires in 3 days — start renewal negotiation today."
+
+More examples:
+
+- "Is this 300 sqm / 80-seat site worth 45k monthly rent?" → cost per sqm and per seat vs a benchmark
+- "Help me audit fixed assets." → book vs actual, with surplus / shortage flagged
+- "How is our budget tracking?" → execution rate vs time progress, with overrun risk
+- "Which workstations are underused?" → occupancy and vacancy by space
+
 ### Install & use
 
 ```bash
@@ -40,19 +59,13 @@ npx skills add 503053851-lgtm/office-space-management
 git clone https://github.com/503053851-lgtm/office-space-management
 ```
 
-Then ask in plain language:
-
-- "I manage 8 offices, which leases are expiring soon?"
-- "Is this 300 sqm / 80-seat site worth 45k monthly rent?"
-- "Help me audit fixed assets against the ledger."
-
 ### Self-check
 
 ```bash
 python3 scripts/self_test.py
 ```
 
-The self-test runs all 11 scripts against minimal sample data and verifies field consistency.
+Runs all 11 scripts against sample data and verifies field consistency.
 
 ### Repository layout
 
@@ -60,8 +73,8 @@ The self-test runs all 11 scripts against minimal sample data and verifies field
 |---|---|
 | `SKILL.md` | Entry point: positioning, workflow, module map, quality gates |
 | `references/` | 11 module playbooks + data definitions + domain knowledge + real cases |
-| `scripts/` | 11 functional scripts + `self_test.py` |
-| `templates/` | 13 CSV/Markdown templates |
+| `scripts/` | 11 functional scripts + `_i18n.py` + `self_test.py` |
+| `templates/` | 13 CSV / Markdown templates |
 | `QUICKSTART.md` | Non-technical onboarding |
 | `STARTER-PROMPTS.md` | Copy-paste prompts |
 | `FAQ.md` / `排障.md` | FAQs and troubleshooting |
@@ -74,7 +87,7 @@ Real data only; verify contracts against originals; never sign or pay on the use
 
 ## 中文
 
-行政办公空间管理工具（Agent Skill），面向**非 IT 行政人员**。把「靠人记、靠 Excel」的空间管理，变成「说一句话，AI 帮你算、扫、追、管」。
+行政办公空间管理工具（Agent Skill），面向**非 IT 行政、设施、办公运营人员**。把「靠人记、靠 Excel」的空间管理，变成「说一句话，AI 帮你算、扫、追、管」。
 
 **中英双语**：触发词、CSV 表头、状态值都支持中英文。
 
@@ -94,6 +107,23 @@ Real data only; verify contracts against originals; never sign or pay on the use
 | 人员管理 | 空间负责人、责任对应 |
 | 驾驶舱 | 全局 KPI、健康度、待办 |
 
+### 它实际能做什么
+
+你说：
+
+> 「我管 8 个办公室，哪些合同快到期了？」
+
+它收齐台账、跑 `lease_scanner.py`，然后告诉你：
+
+> 「有 3 份合同要处理，最急的是总经理办公室，还有 3 天到期——今天就要启动续租谈判。」
+
+更多例子：
+
+- 「这个 300 平 / 80 工位的场地月租 4.5 万，划不划算？」→ 单平米 / 单工位成本 + 对比
+- 「帮我盘一下固定资产」→ 账面 vs 实盘，标出盘盈 / 盘亏
+- 「预算执行得怎么样？」→ 执行率 vs 时间进度，标超支风险
+- 「哪些工位空着？」→ 每个空间的占用率和空置数
+
 ### 怎么用
 
 ```bash
@@ -104,8 +134,6 @@ npx skills add 503053851-lgtm/office-space-management
 git clone https://github.com/503053851-lgtm/office-space-management
 ```
 
-然后用大白话说需求，例如：「我管 8 个办公室，帮我看看哪些合同快到期了」。
-
 ### 自检
 
 ```bash
@@ -115,4 +143,3 @@ python3 scripts/self_test.py
 ### 红线
 
 数据真实、合同查原文、不替用户签约付款、不确定的字段用 `[待补充]` 占位并主动问。
-
