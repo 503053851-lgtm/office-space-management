@@ -34,20 +34,23 @@ Built for **non-technical admin, facility, and workplace operations staff**. You
 
 ### What it actually does
 
-You say:
+You describe the problem in plain language, and the skill runs a script and returns a structured answer.
 
-> "I manage 8 offices, which leases are expiring soon?"
+Real output from `lease_scanner.py`:
 
-It collects your ledger, runs `lease_scanner.py`, and answers:
+```bash
+$ python3 scripts/lease_scanner.py ledger.csv --today 2026-12-24
+Baseline date: 2026-12-24
 
-> "3 leases need attention. Most urgent: GM office expires in 3 days — start renewal negotiation today."
+[Expired 1]
+  Branch office(GZ-03) expires 2026-11-20, -34 days, deposit 60000 (held)
+[Due today 0]
+[Due within 7 days 1]
+  GM office(BJ-01) expires 2026-12-28, 4 days, deposit 40500 (held)
+[Due within 30 days 0]
+```
 
-More examples:
-
-- "Is this 300 sqm / 80-seat site worth 45k monthly rent?" → cost per sqm and per seat vs a benchmark
-- "Help me audit fixed assets." → book vs actual, with surplus / shortage flagged
-- "How is our budget tracking?" → execution rate vs time progress, with overrun risk
-- "Which workstations are underused?" → occupancy and vacancy by space
+The same pattern covers cost per sqm / per seat, deposit lifecycle, asset audit (surplus / shortage), budget execution vs time, and workstation utilization.
 
 ### Install & use
 
@@ -109,20 +112,23 @@ Real data only; verify contracts against originals; never sign or pay on the use
 
 ### 它实际能做什么
 
-你说：
+你用大白话描述问题，它跑对应脚本、给你结构化结果。
 
-> 「我管 8 个办公室，哪些合同快到期了？」
+`lease_scanner.py` 的真实输出：
 
-它收齐台账、跑 `lease_scanner.py`，然后告诉你：
+```bash
+$ python3 scripts/lease_scanner.py ledger.csv --today 2026-12-24
+Baseline date: 2026-12-24
 
-> 「有 3 份合同要处理，最急的是总经理办公室，还有 3 天到期——今天就要启动续租谈判。」
+[Expired 1]
+  Branch office(GZ-03) expires 2026-11-20, -34 days, deposit 60000 (held)
+[Due today 0]
+[Due within 7 days 1]
+  GM office(BJ-01) expires 2026-12-28, 4 days, deposit 40500 (held)
+[Due within 30 days 0]
+```
 
-更多例子：
-
-- 「这个 300 平 / 80 工位的场地月租 4.5 万，划不划算？」→ 单平米 / 单工位成本 + 对比
-- 「帮我盘一下固定资产」→ 账面 vs 实盘，标出盘盈 / 盘亏
-- 「预算执行得怎么样？」→ 执行率 vs 时间进度，标超支风险
-- 「哪些工位空着？」→ 每个空间的占用率和空置数
+同样的方式还覆盖：单平米/单工位成本、押金生命周期、资产盘点（盘盈/盘亏）、预算执行 vs 时间、工位利用率。
 
 ### 怎么用
 
